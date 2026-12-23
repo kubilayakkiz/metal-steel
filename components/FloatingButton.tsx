@@ -90,7 +90,7 @@ export default function FloatingButton() {
   return (
     <>
       {/* Floating Button - Küçük ikon butonu, satır sonu kenarına bitişik (RTL'de sol) */}
-      <div className="fixed end-0 top-1/2 -translate-y-1/2 z-50 group">
+      <div className="floating-edge fixed end-0 top-1/2 -translate-y-1/2 z-50 group">
         {/* Icon Button */}
         <button
           onClick={() => setIsOpen(true)}

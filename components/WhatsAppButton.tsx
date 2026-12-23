@@ -23,7 +23,7 @@ export default function WhatsAppButton() {
     <>
       <button
         onClick={() => setIsChatOpen(true)}
-        className="fixed bottom-24 end-6 z-50 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 group"
+        className="floating-edge fixed bottom-24 end-6 z-50 bg-[#25D366] hover:bg-[#20BA5A] text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 group"
         aria-label={t.common.whatsapp.contact}
       >
       <svg 
@@ -49,7 +49,7 @@ export default function WhatsAppButton() {
           />
           
           {/* Chat Window */}
-          <div className="fixed bottom-32 end-6 z-[70] w-80 md:w-96 bg-white rounded-2xl shadow-2xl overflow-hidden">
+          <div className="floating-chat fixed bottom-32 end-6 z-[70] w-80 md:w-96 bg-white rounded-2xl shadow-2xl overflow-hidden">
             {/* Chat Header */}
             <div className="bg-[#25D366] text-white p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
