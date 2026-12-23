@@ -4,10 +4,10 @@ import { getPageMetadata } from '@/lib/pageMetadata';
 const locale = 'fr';
 const t = getTranslations(locale);
 
-// Sayfanın metni İngilizcedir; bkz. `lib/seo.ts`.
-const { sicakHaddelenmisAsitlenmisSac } = getTranslations('en').products;
+const product = t.products.sicakHaddelenmisAsitlenmisSac;
+const standards = [product.standard1, product.standard2, product.standard3];
 
-export const metadata = getPageMetadata(sicakHaddelenmisAsitlenmisSac, sicakHaddelenmisAsitlenmisSac.aboutText1);
+export const metadata = getPageMetadata(product, product.aboutText1);
 
 export default function SicakHaddelenmisAsitlenmisSacPage() {
   return (
@@ -17,17 +17,17 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
         <div className="absolute inset-0">
           <img 
             src="/products/asitlenmis-sac.png" 
-            alt="Hot Rolled Pickled Sheet"
+            alt={product.title}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#3d4f5f]/90 to-[#1a1a5e]/90"></div>
         </div>
         <div className="relative container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 max-w-3xl">
-            Hot Rolled Pickled Sheet
+            {product.title}
           </h1>
           <p className="text-xl md:text-2xl text-gray-100 max-w-3xl">
-            High quality hot rolled pickled sheet products
+            {product.subtitle}
           </p>
         </div>
       </section>
@@ -39,30 +39,18 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
             <div className="mb-8 rounded-lg overflow-hidden shadow-lg relative h-[300px] md:h-[400px]">
               <img 
                 src="/products/asitlenmis-sac.png" 
-                alt="Hot Rolled Pickled Sheet"
+                alt={product.title}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-[#3d4f5f]/30"></div>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-6">
-              About the Product
+              {product.aboutTitle}
             </h2>
             <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
-              <p>
-                Hot rolled pickled sheet is a steel sheet product that undergoes surface cleaning 
-                process after high temperature rolling. This process removes the oxide layer on 
-                the surface of the sheet, providing a clean and smooth surface.
-              </p>
-              <p>
-                Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.'s hot rolled pickled sheet products are widely used in automotive, 
-                construction, machinery manufacturing and general industrial applications. Our products 
-                are produced in accordance with high quality standards and meet the highest expectations 
-                of our customers.
-              </p>
-              <p>
-                With flexibility, workability and economic price advantages, hot rolled pickled sheet 
-                is an ideal choice for many applications.
-              </p>
+              <p>{product.aboutText1}</p>
+              <p>{product.aboutText2}</p>
+              <p>{product.aboutText3}</p>
             </div>
           </div>
         </div>
@@ -73,101 +61,101 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-8 text-center">
-              Production Limits
+              {product.productionLimitsTitle}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">Thickness</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">{product.thickness}</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Minimum: 1.5 mm</span>
+                    <span>{product.thicknessMin}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Maximum: 25 mm</span>
+                    <span>{product.thicknessMax}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Standard thicknesses: 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0, 15.0, 20.0 mm</span>
+                    <span>{product.thicknessStandard}</span>
                   </li>
                 </ul>
               </div>
 
               <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">Width</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">{product.width}</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Minimum: 600 mm</span>
+                    <span>{product.widthMin}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Maximum: 2000 mm</span>
+                    <span>{product.widthMax}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Contact our customer service for custom widths</span>
+                    <span>{product.widthCustom}</span>
                   </li>
                 </ul>
               </div>
 
               <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">Length</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">{product.length}</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Minimum: 1000 mm</span>
+                    <span>{product.lengthMin}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Maximum: 12000 mm</span>
+                    <span>{product.lengthMax}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Standard lengths: 2000, 2500, 3000, 4000, 6000 mm</span>
+                    <span>{product.lengthStandard}</span>
                   </li>
                 </ul>
               </div>
 
               <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">Weight</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">{product.weight}</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Minimum order: 5 tons</span>
+                    <span>{product.weightMin}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Maximum order: 500 tons</span>
+                    <span>{product.weightMax}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>Special quotes available for larger orders</span>
+                    <span>{product.weightCustom}</span>
                   </li>
                 </ul>
               </div>
@@ -181,113 +169,106 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-8 text-center">
-              Quality Standards
+              {product.qualityStandardsTitle}
             </h2>
             <div className="space-y-6">
               <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">International Standards</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">{product.internationalStandards}</h3>
                 <ul className="space-y-2 text-gray-700">
-                  <li className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span><strong>EN 10025:</strong> European standard for structural steels</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span><strong>ASTM A36:</strong> American standard for structural steel</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span><strong>DIN 17100:</strong> German steel standard</span>
-                  </li>
+                  {standards.map((standard) => {
+                    const [code, description] = standard.split(': ');
+                    return (
+                      <li key={code} className="flex items-start gap-2">
+                        <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span><strong>{code}:</strong> {description}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">Quality Properties</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">{product.qualityProperties}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
                   <div>
-                    <p className="font-semibold mb-2">Mechanical Properties:</p>
+                    <p className="font-semibold mb-2">{product.mechanicalProperties}</p>
                     <ul className="space-y-1 text-sm">
-                      <li>• Tensile strength: 360-510 N/mm²</li>
-                      <li>• Yield strength: ≥ 235 N/mm²</li>
-                      <li>• Elongation: ≥ 20%</li>
-                      <li>• Hardness: HRB 60-80</li>
+                      <li>• {product.mechanical1}</li>
+                      <li>• {product.mechanical2}</li>
+                      <li>• {product.mechanical3}</li>
+                      <li>• {product.mechanical4}</li>
                     </ul>
                   </div>
                   <div>
-                    <p className="font-semibold mb-2">Chemical Composition:</p>
+                    <p className="font-semibold mb-2">{product.chemicalComposition}</p>
                     <ul className="space-y-1 text-sm">
-                      <li>• Carbon (C): ≤ 0.20%</li>
-                      <li>• Manganese (Mn): ≤ 1.50%</li>
-                      <li>• Phosphorus (P): ≤ 0.050%</li>
-                      <li>• Sulfur (S): ≤ 0.050%</li>
+                      <li>• {product.chemical1}</li>
+                      <li>• {product.chemical2}</li>
+                      <li>• {product.chemical3}</li>
+                      <li>• {product.chemical4}</li>
                     </ul>
                   </div>
                 </div>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">Surface Quality</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">{product.surfaceQuality}</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>Oxide layer completely removed by pickling process</span>
+                    <span>{product.surface1}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>Smooth and clean surface quality</span>
+                    <span>{product.surface2}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>Surface suitable for painting and coating applications</span>
+                    <span>{product.surface3}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>Surface preparation suitable for welding operations</span>
+                    <span>{product.surface4}</span>
                   </li>
                 </ul>
               </div>
 
               <div className="bg-gray-50 p-6 rounded-lg">
-                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">Quality Control</h3>
+                <h3 className="text-xl font-bold text-[#3d4f5f] mb-3">{product.qualityControl}</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>Mechanical test certificates for each batch</span>
+                    <span>{product.control1}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>Chemical analysis reports</span>
+                    <span>{product.control2}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>Surface quality control and visual inspection</span>
+                    <span>{product.control3}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <svg className="w-5 h-5 text-[#3d4f5f] mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span>ISO 9001:2015 quality management system certificate</span>
+                    <span>{product.control4}</span>
                   </li>
                 </ul>
               </div>
@@ -301,7 +282,7 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
         <div className="absolute inset-0">
           <img 
             src="/bizimleiletisimegecin.jpg" 
-            alt="Contact Us"
+            alt={product.ctaTitle}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[#3d4f5f]/80"></div>
@@ -312,7 +293,7 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
               {t.common.contactUs}
             </h2>
             <p className="text-xl mb-8 text-gray-100">
-              Contact us for detailed information and quotes about our hot rolled pickled sheet products.
+              {product.ctaDescription}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href={getPathWithLocale('/iletisim', locale)} className="px-8 py-4 bg-white text-[#3d4f5f] font-bold rounded-lg hover:bg-gray-100 transition-colors">
