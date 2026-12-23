@@ -17,6 +17,7 @@ export default function BasvuruPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -38,6 +39,7 @@ export default function BasvuruPage() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
+    setSubmitError('');
 
     try {
       const formDataToSend = new FormData();
@@ -76,6 +78,7 @@ export default function BasvuruPage() {
       });
     } catch (error) {
       console.error('Application form error:', error);
+      setSubmitError(error instanceof Error ? error.message : '');
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -316,7 +319,7 @@ export default function BasvuruPage() {
               )}
               {submitStatus === 'error' && (
                 <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
-                  Bir hata oluştu. Lütfen tekrar deneyin veya bizimle doğrudan iletişime geçin.
+                  {submitError || 'Bir hata oluştu. Lütfen tekrar deneyin veya bizimle doğrudan iletişime geçin.'}
                 </div>
               )}
             </form>

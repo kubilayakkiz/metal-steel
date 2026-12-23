@@ -41,7 +41,7 @@ export default function ContactPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error([data.error, data.detail].filter(Boolean).join(' '));
+        throw new Error(data.error || 'Bir hata oluştu. Lütfen tekrar deneyin.');
       }
       
       setSubmitStatus('success');
