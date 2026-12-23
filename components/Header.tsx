@@ -300,6 +300,10 @@ export default function Header() {
                 </button>
               </div>
 
+              <a href={getPathWithLocale('/blog', locale)} className="hover:text-gray-300 transition-colors">
+                {t.common.blog}
+              </a>
+
               <a href={getPathWithLocale('/iletisim', locale)} className="hover:text-gray-300 transition-colors">
                 {t.common.contact || 'İletişim'}
               </a>
@@ -440,6 +444,9 @@ export default function Header() {
                     </div>
                   )}
                 </div>
+                <a href={getPathWithLocale('/blog', locale)} className="block hover:text-gray-300 transition-colors">
+                  {t.common.blog}
+                </a>
                 <a href={getPathWithLocale('/iletisim', locale)} className="block hover:text-gray-300 transition-colors">
                   {t.common.contact || 'İletişim'}
                 </a>

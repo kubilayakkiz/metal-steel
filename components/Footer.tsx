@@ -113,6 +113,11 @@ export default function Footer() {
                   {t.common.corporate_identity || 'Kurumsal Kimlik'}
                 </a>
               </li>
+              <li>
+                <a href={getPathWithLocale('/blog', locale)} className="hover:text-white transition-colors">
+                  {t.common.blog}
+                </a>
+              </li>
             </ul>
           </div>
 
