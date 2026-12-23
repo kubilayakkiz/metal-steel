@@ -1,14 +1,19 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Slider from '@/components/Slider';
 import NewsletterForm from '@/components/NewsletterForm';
-import { useTranslations } from '@/lib/i18n/hooks';
-import { getPathWithLocale } from '@/lib/i18n/translations';
+import { getPathWithLocale, getTranslations } from '@/lib/i18n/translations';
 import { getProductDisplayName, getYassiProducts } from '@/lib/productCategories';
 
-export default function HomeEN() {
-  const { t, locale } = useTranslations();
+const locale = 'ru';
+const t = getTranslations(locale);
 
+export const metadata: Metadata = {
+  title: 'Metal X Steel | Поставка плоского стального проката',
+  description:
+    'Metal X Endüstriyel San. ve Tic. LTD. ŞTİ. — плоский прокат, оцинкованная сталь, Magnelis и услуги по обработке стали.',
+};
+
+export default function HomeEN() {
   const sliderImages = [
     {
       src: '/slider-generated.mp4',

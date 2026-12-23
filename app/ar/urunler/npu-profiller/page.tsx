@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function NPUProfillerPageAR() {
-  const { locale } = useTranslations();
+const locale = 'ar';
 
+export const metadata: Metadata = {
+  title: 'ملفات NPU - Metal X Steel',
+  description:
+    'ملفات قنوات (U) ذات قاعدة عريضة – سلسلة NPU. توفر Metal X ملفات NPU من NPU 65 إلى NPU 400 بأبعاد قياسية.',
+};
+
+export default function NPUProfillerPageAR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function BoruProfilleriPageEN() {
-  const { locale } = useTranslations();
+const locale = 'en';
 
+export const metadata: Metadata = {
+  title: 'Pipe Profiles - Metal X Steel',
+  description:
+    'Round, square and rectangular steel pipe profiles. Metal X supplies welded and seamless pipe profiles. Our products are manufactured to high quality standards.',
+};
+
+export default function BoruProfilleriPageEN() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function KosebentDemiriPageAR() {
-  const { locale } = useTranslations();
+const locale = 'ar';
 
+export const metadata: Metadata = {
+  title: 'حديد الزاوية - Metal X Steel',
+  description:
+    'ملفات L بأرجل متساوية وغير متساوية. توفر Metal X حديد زاوية من 20x20 ملم إلى 200x200 ملم بأرجل متساوية، وأحجام مختلفة بأرجل غير متساوية.',
+};
+
+export default function KosebentDemiriPageAR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

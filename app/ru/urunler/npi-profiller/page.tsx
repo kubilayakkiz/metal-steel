@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function NPIProfillerPageRU() {
-  const { locale } = useTranslations();
+const locale = 'ru';
 
+export const metadata: Metadata = {
+  title: 'Профили NPI - Metal X Steel',
+  description:
+    'Швеллеры (U-профили) серии NPI. Metal X поставляет профили NPI от NPI 65 до NPI 380.',
+};
+
+export default function NPIProfillerPageRU() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

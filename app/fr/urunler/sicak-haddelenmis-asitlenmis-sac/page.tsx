@@ -1,11 +1,15 @@
-'use client';
+import { getPathWithLocale, getTranslations } from '@/lib/i18n/translations';
+import { getPageMetadata } from '@/lib/pageMetadata';
 
-import { useTranslations, useLocale } from '@/lib/i18n/hooks';
-import { getPathWithLocale } from '@/lib/i18n/translations';
+const locale = 'fr';
+const t = getTranslations(locale);
+
+// Sayfanın metni İngilizcedir; bkz. `lib/seo.ts`.
+const { sicakHaddelenmisAsitlenmisSac } = getTranslations('en').products;
+
+export const metadata = getPageMetadata(sicakHaddelenmisAsitlenmisSac, sicakHaddelenmisAsitlenmisSac.aboutText1);
 
 export default function SicakHaddelenmisAsitlenmisSacPage() {
-  const { t, locale } = useTranslations();
-  
   return (
     <div className="w-full">
       {/* Hero Section */}

@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function HEAProfillerPageAR() {
-  const { locale } = useTranslations();
+const locale = 'ar';
 
+export const metadata: Metadata = {
+  title: 'ملفات HEA - Metal X Steel',
+  description:
+    'ملفات HEA الأوروبية القياسية (عوارض I). توفر Metal X ملفات HEA من HEA 100 إلى HEA 1000، وفقًا لمعايير EN 10365.',
+};
+
+export default function HEAProfillerPageAR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

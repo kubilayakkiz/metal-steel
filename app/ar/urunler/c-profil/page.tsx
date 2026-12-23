@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function CProfilPageAR() {
-  const { locale } = useTranslations();
+const locale = 'ar';
 
+export const metadata: Metadata = {
+  title: 'ملف C - Metal X Steel',
+  description:
+    'ملفات C (قنوات) مدرفلة على البارد. توفر Metal X ملفات C بأحجام وسماكات مختلفة. منتجاتنا مناسبة للتطبيقات الإنشائية والبناء الفولاذي الخفيف.',
+};
+
+export default function CProfilPageAR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function HEBProfillerPageRU() {
-  const { locale } = useTranslations();
+const locale = 'ru';
 
+export const metadata: Metadata = {
+  title: 'Профили HEB - Metal X Steel',
+  description:
+    'Широкополочные двутавровые балки HEB. Metal X поставляет профили HEB от HEB 100 до HEB 1000.',
+};
+
+export default function HEBProfillerPageRU() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

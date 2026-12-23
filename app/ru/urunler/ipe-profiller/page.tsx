@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function IPEProfillerPageRU() {
-  const { locale } = useTranslations();
+const locale = 'ru';
 
+export const metadata: Metadata = {
+  title: 'Профили IPE - Metal X Steel',
+  description:
+    'Тонкополочные двутавровые балки IPE. Metal X поставляет профили IPE от IPE 80 до IPE 600.',
+};
+
+export default function IPEProfillerPageRU() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function HEBProfillerPageAR() {
-  const { locale } = useTranslations();
+const locale = 'ar';
 
+export const metadata: Metadata = {
+  title: 'ملفات HEB - Metal X Steel',
+  description:
+    'ملفات عوارض I ذات أجنحة عريضة HEB. توفر Metal X ملفات HEB من HEB 100 إلى HEB 1000 بأبعاد قياسية.',
+};
+
+export default function HEBProfillerPageAR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function CProfilPageEN() {
-  const { locale } = useTranslations();
+const locale = 'en';
 
+export const metadata: Metadata = {
+  title: 'C Profile - Metal X Steel',
+  description:
+    'Cold-rolled C (channel) profiles. Metal X supplies C profiles in various sizes and thicknesses. Our products are suitable for structural applications and light steel construction.',
+};
+
+export default function CProfilPageEN() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

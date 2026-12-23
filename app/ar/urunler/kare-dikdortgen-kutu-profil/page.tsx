@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function KareDikdortgenKutuProfilPageAR() {
-  const { locale } = useTranslations();
+const locale = 'ar';
 
+export const metadata: Metadata = {
+  title: 'ملف مربع ومستطيل - Metal X Steel',
+  description:
+    'ملفات مربعة ومستطيلة مجوفة عالية القوة. توفر Metal X ملفات مجوفة ملحومة بمجموعة واسعة من الأحجام. منتجاتنا متوافقة مع معايير EN 10219 و EN 10210.',
+};
+
+export default function KareDikdortgenKutuProfilPageAR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

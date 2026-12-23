@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function NPUProfillerPageFR() {
-  const { locale } = useTranslations();
+const locale = 'fr';
 
+export const metadata: Metadata = {
+  title: 'Profils NPU - Metal X Steel',
+  description:
+    'Profils en U à base large – série NPU. Metal X fournit des profils NPU de NPU 65 à NPU 400 en dimensions standard.',
+};
+
+export default function NPUProfillerPageFR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

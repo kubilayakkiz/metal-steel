@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function IPEProfillerPageAR() {
-  const { locale } = useTranslations();
+const locale = 'ar';
 
+export const metadata: Metadata = {
+  title: 'ملفات IPE - Metal X Steel',
+  description:
+    'ملفات عوارض I ذات أجنحة رفيعة IPE. توفر Metal X ملفات IPE من IPE 80 إلى IPE 600 في مجموعة واسعة من الأحجام.',
+};
+
+export default function IPEProfillerPageAR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">
