@@ -23,7 +23,6 @@ const ENGLISH_FALLBACK_PATHS = new Set([
   '/urunler/elektro-galvanizli-sac',
   '/urunler/galfan-sac',
   '/urunler/galvanil-sac',
-  '/urunler/sicak-haddelenmis-asitlenmis-sac',
 ]);
 
 /** Kanonik etiketi burada üretilmeyen bölümler: blog kendi metadata'sını (`lib/blogMetadata.ts`) kullanır. */
