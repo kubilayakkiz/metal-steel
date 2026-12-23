@@ -121,22 +121,6 @@ export default function TeklifAlPage() {
                 Teklif İstek Formu
               </h2>
 
-              {submitStatus === 'success' && (
-                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                  <p className="text-green-800 font-semibold">
-                    ✓ Teklif talebiniz başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
-                  </p>
-                </div>
-              )}
-
-              {submitStatus === 'error' && (
-                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                  <p className="text-red-800 font-semibold">
-                    ✗ {submitError || 'Bir hata oluştu. Lütfen tekrar deneyin veya bizimle iletişime geçin.'}
-                  </p>
-                </div>
-              )}
-
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Kişisel Bilgiler */}
                 <div className="bg-gray-50 p-6 rounded-lg">
@@ -336,6 +320,22 @@ export default function TeklifAlPage() {
                     İletişime Geç
                   </a>
                 </div>
+
+                {submitStatus === 'success' && (
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <p className="text-green-800 font-semibold">
+                      ✓ Teklif talebiniz başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
+                    </p>
+                  </div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                    <p className="text-red-800 font-semibold">
+                      ✗ {submitError || 'Bir hata oluştu. Lütfen tekrar deneyin veya bizimle iletişime geçin.'}
+                    </p>
+                  </div>
+                )}
               </form>
             </div>
           </div>
