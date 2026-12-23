@@ -47,6 +47,12 @@ export const translations = {
         willOpen: 'Mesajınız WhatsApp Web\'de açılacak',
         defaultMessage: 'Merhaba, bilgi almak istiyorum.',
       },
+      formErrors: {
+        invalid: 'Bazı alanlar eksik, geçersiz veya çok uzun. Lütfen kontrol edip tekrar deneyin.',
+        fileTooLarge: 'Dosya çok büyük. Dosya boyutu en fazla 5 MB olabilir.',
+        fileType: 'Dosya türü desteklenmiyor veya dosya bozuk. Lütfen başka bir dosya seçin.',
+        tooManyRequests: 'Çok fazla gönderim yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.',
+      },
       floatingButton: {
         getQuote: 'Teklif Al',
         close: 'Kapat',
@@ -120,6 +126,11 @@ export const translations = {
       newsletter: {
         title: 'İşinizi geleceğe birlikte taşıyalım',
         description: 'Güncel haberler, özel teklifler ve sektörden gelişmeler için bültenimize abone olun.',
+        emailPlaceholder: 'E-posta adresiniz',
+        submit: 'Abone Ol',
+        submitting: 'Gönderiliyor...',
+        success: '✓ Başarıyla abone oldunuz! Teşekkür ederiz.',
+        error: 'Bir hata oluştu. Lütfen tekrar deneyin.',
       },
       sectorsList: {
         otomotiv: 'Otomotiv',
@@ -1019,6 +1030,12 @@ export const translations = {
         willOpen: 'Your message will open in WhatsApp Web',
         defaultMessage: 'Hello, I would like to get information.',
       },
+      formErrors: {
+        invalid: 'Some fields are missing, invalid or too long. Please check them and try again.',
+        fileTooLarge: 'The file is too large. The maximum file size is 5 MB.',
+        fileType: 'This file type is not supported or the file is damaged. Please choose another file.',
+        tooManyRequests: 'Too many submissions. Please try again in a few minutes.',
+      },
       floatingButton: {
         getQuote: 'Get Quote',
         close: 'Close',
@@ -1091,6 +1108,11 @@ export const translations = {
       newsletter: {
         title: 'Let\'s move your business to the future together',
         description: 'Subscribe to our newsletter for current news, special offers and industry developments.',
+        emailPlaceholder: 'Your email address',
+        submit: 'Subscribe',
+        submitting: 'Submitting...',
+        success: '✓ You have subscribed successfully! Thank you.',
+        error: 'An error occurred. Please try again.',
       },
       sectorsList: {
         otomotiv: 'Automotive',
@@ -1980,6 +2002,12 @@ export const translations = {
         willOpen: 'ستفتح رسالتك في WhatsApp Web',
         defaultMessage: 'مرحباً، أود الحصول على معلومات حول منتجاتكم وخدماتكم.',
       },
+      formErrors: {
+        invalid: 'بعض الحقول ناقصة أو غير صالحة أو طويلة جداً. يرجى التحقق منها والمحاولة مرة أخرى.',
+        fileTooLarge: 'الملف كبير جداً. الحد الأقصى لحجم الملف هو 5 ميغابايت.',
+        fileType: 'نوع الملف غير مدعوم أو الملف تالف. يرجى اختيار ملف آخر.',
+        tooManyRequests: 'تم إرسال عدد كبير جداً من الطلبات. يرجى المحاولة مرة أخرى بعد بضع دقائق.',
+      },
       floatingButton: {
         getQuote: 'احصل على عرض سعر',
         close: 'إغلاق',
@@ -2052,6 +2080,11 @@ export const translations = {
       newsletter: {
         title: 'دعنا ننقل عملك إلى المستقبل معاً',
         description: 'اشترك في نشرتنا الإخبارية للحصول على الأخبار الحالية والعروض الخاصة وتطورات الصناعة.',
+        emailPlaceholder: 'بريدك الإلكتروني',
+        submit: 'اشترك',
+        submitting: 'جارٍ الإرسال...',
+        success: '✓ تم اشتراكك بنجاح! شكراً لك.',
+        error: 'حدث خطأ. يرجى المحاولة مرة أخرى.',
       },
       sectorsList: {
         otomotiv: 'السيارات',
@@ -2950,6 +2983,12 @@ export const translations = {
         willOpen: 'Ваше сообщение откроется в WhatsApp Web',
         defaultMessage: 'Здравствуйте, я хотел бы получить информацию о ваших продуктах и услугах.',
       },
+      formErrors: {
+        invalid: 'Некоторые поля не заполнены, заполнены неверно или слишком длинные. Пожалуйста, проверьте их и попробуйте снова.',
+        fileTooLarge: 'Файл слишком большой. Максимальный размер файла — 5 МБ.',
+        fileType: 'Этот тип файла не поддерживается или файл повреждён. Пожалуйста, выберите другой файл.',
+        tooManyRequests: 'Слишком много отправок. Пожалуйста, попробуйте снова через несколько минут.',
+      },
       floatingButton: {
         getQuote: 'Получить предложение',
         close: 'Закрыть',
@@ -3022,6 +3061,11 @@ export const translations = {
       newsletter: {
         title: 'Давайте вместе перенесем ваш бизнес в будущее',
         description: 'Подпишитесь на нашу рассылку, чтобы получать актуальные новости, специальные предложения и отраслевые новости.',
+        emailPlaceholder: 'Ваш адрес эл. почты',
+        submit: 'Подписаться',
+        submitting: 'Отправка...',
+        success: '✓ Вы успешно подписались! Спасибо.',
+        error: 'Произошла ошибка. Пожалуйста, попробуйте снова.',
       },
       sectorsList: {
         otomotiv: 'Автомобильная промышленность',
@@ -3920,6 +3964,12 @@ export const translations = {
         willOpen: 'Votre message s\'ouvrira dans WhatsApp Web',
         defaultMessage: 'Bonjour, j\'aimerais obtenir des informations sur vos produits et services.',
       },
+      formErrors: {
+        invalid: 'Certains champs sont manquants, invalides ou trop longs. Veuillez les vérifier et réessayer.',
+        fileTooLarge: 'Le fichier est trop volumineux. La taille maximale est de 5 Mo.',
+        fileType: 'Ce type de fichier n\'est pas pris en charge ou le fichier est endommagé. Veuillez choisir un autre fichier.',
+        tooManyRequests: 'Trop d\'envois. Veuillez réessayer dans quelques minutes.',
+      },
       floatingButton: {
         getQuote: 'Obtenir un devis',
         close: 'Fermer',
@@ -3992,6 +4042,11 @@ export const translations = {
       newsletter: {
         title: 'Faisons évoluer votre entreprise vers l\'avenir ensemble',
         description: 'Abonnez-vous à notre newsletter pour recevoir les actualités, offres spéciales et développements de l\'industrie.',
+        emailPlaceholder: 'Votre adresse e-mail',
+        submit: 'S\'abonner',
+        submitting: 'Envoi en cours...',
+        success: '✓ Votre abonnement a bien été enregistré ! Merci.',
+        error: 'Une erreur s\'est produite. Veuillez réessayer.',
       },
       sectorsList: {
         otomotiv: 'Automobile',

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from '@/lib/i18n/hooks';
+import { submitForm } from '@/lib/submit-form';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 
 export default function BasvuruPage() {
@@ -18,6 +19,7 @@ export default function BasvuruPage() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -35,32 +37,47 @@ export default function BasvuruPage() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    try {
-      // TODO: API endpoint'e form verilerini gönder
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      setSubmitStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        position: '',
-        experience: '',
-        education: '',
-        coverLetter: '',
-        resume: null,
-      });
-    } catch (error) {
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus('idle'), 5000);
+    const formDataToSend = new FormData();
+    formDataToSend.append('name', formData.name);
+    formDataToSend.append('email', formData.email);
+    formDataToSend.append('phone', formData.phone);
+    formDataToSend.append('position', formData.position);
+    formDataToSend.append('experience', formData.experience);
+    formDataToSend.append('education', formData.education);
+    formDataToSend.append('coverLetter', formData.coverLetter);
+    if (formData.resume) {
+      formDataToSend.append('resume', formData.resume);
     }
+
+    const error = await submitForm('/api/application', formDataToSend, locale, t.career.basvuru.error);
+
+    setIsSubmitting(false);
+    setTimeout(() => setSubmitStatus('idle'), 5000);
+    if (error) {
+      setSubmitError(error);
+      setSubmitStatus('error');
+      return;
+    }
+
+    setSubmitStatus('success');
+    // Dosya alanı React durumuna bağlı değil; temizlenmezse aynı dosya yeniden seçilemez.
+    form.reset();
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      position: '',
+      experience: '',
+      education: '',
+      coverLetter: '',
+      resume: null,
+    });
   };
 
   return (
@@ -295,7 +312,7 @@ export default function BasvuruPage() {
               )}
               {submitStatus === 'error' && (
                 <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
-                  {t.career.basvuru.error}
+                  {submitError}
                 </div>
               )}
             </form>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from '@/lib/i18n/hooks';
+import { submitForm } from '@/lib/submit-form';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import { getProductDisplayName, getYassiProducts } from '@/lib/productCategories';
 
@@ -20,6 +21,7 @@ export default function TeklifAlPageRU() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -37,32 +39,49 @@ export default function TeklifAlPageRU() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const form = e.currentTarget;
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      setSubmitStatus('success');
-      setFormData({
-        name: '',
-        company: '',
-        phone: '',
-        email: '',
-        productType: '',
-        quantity: '',
-        deliveryAddress: '',
-        message: '',
-        file: null,
-      });
-    } catch (error) {
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus('idle'), 5000);
+    const formDataToSend = new FormData();
+    formDataToSend.append('name', formData.name);
+    formDataToSend.append('company', formData.company);
+    formDataToSend.append('phone', formData.phone);
+    formDataToSend.append('email', formData.email);
+    formDataToSend.append('productType', formData.productType);
+    formDataToSend.append('quantity', formData.quantity);
+    formDataToSend.append('deliveryAddress', formData.deliveryAddress);
+    formDataToSend.append('message', formData.message);
+    if (formData.file) {
+      formDataToSend.append('file', formData.file);
     }
+
+    const error = await submitForm('/api/quote', formDataToSend, locale, t.getQuote.error);
+
+    setIsSubmitting(false);
+    setTimeout(() => setSubmitStatus('idle'), 5000);
+    if (error) {
+      setSubmitError(error);
+      setSubmitStatus('error');
+      return;
+    }
+
+    setSubmitStatus('success');
+    // Dosya alanı React durumuna bağlı değil; temizlenmezse aynı dosya yeniden seçilemez.
+    form.reset();
+    setFormData({
+      name: '',
+      company: '',
+      phone: '',
+      email: '',
+      productType: '',
+      quantity: '',
+      deliveryAddress: '',
+      message: '',
+      file: null,
+    });
   };
 
   return (
@@ -95,22 +114,6 @@ export default function TeklifAlPageRU() {
               <h2 className="text-2xl md:text-3xl font-bold text-[#3d4f5f] mb-6 text-center">
                 {t.getQuote.formTitle}
               </h2>
-
-              {submitStatus === 'success' && (
-                <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                  <p className="text-green-800 font-semibold">
-                    ✓ {t.getQuote.success}
-                  </p>
-                </div>
-              )}
-
-              {submitStatus === 'error' && (
-                <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                  <p className="text-red-800 font-semibold">
-                    ✗ {t.getQuote.error}
-                  </p>
-                </div>
-              )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Kişisel Bilgiler */}
@@ -311,6 +314,22 @@ export default function TeklifAlPageRU() {
                     {t.common.contact}
                   </a>
                 </div>
+
+                {submitStatus === 'success' && (
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <p className="text-green-800 font-semibold">
+                      ✓ {t.getQuote.success}
+                    </p>
+                  </div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                    <p className="text-red-800 font-semibold">
+                      ✗ {submitError}
+                    </p>
+                  </div>
+                )}
               </form>
             </div>
           </div>
