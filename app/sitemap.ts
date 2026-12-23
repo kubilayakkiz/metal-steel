@@ -1,32 +1,52 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import type { MetadataRoute } from 'next';
 import { getBlogPosts } from '@/lib/blog';
-import { SITE_URL } from '@/lib/contact-departments';
+import { getLanguageAlternates, getOwnTextLocales, getPageUrl } from '@/lib/seo';
+import { redirectedPaths } from '@/next.config';
+
+// Sayfa listesi derleme sırasında klasörlerden okunur; çalışma anında kaynak dosya aranmaz.
+export const dynamic = 'force-static';
+
+/** Türkçe sayfalar her dilde aynı yolla bulunur; dil klasörleri bu yüzden taranmaz. */
+const SKIPPED_FOLDERS = new Set(['admin', 'api', 'ar', 'en', 'fr', 'ru']);
+
+function findPagePaths(path = ''): string[] {
+  const entries = readdirSync(join(process.cwd(), 'app', path), { withFileTypes: true });
+
+  return entries.flatMap((entry) => {
+    if (entry.isFile()) return entry.name === 'page.tsx' ? [path || '/'] : [];
+    const isSkipped = entry.name.startsWith('[') || (!path && SKIPPED_FOLDERS.has(entry.name));
+    return isSkipped ? [] : findPagePaths(`${path}/${entry.name}`);
+  });
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    '/',
-    '/urunler/yassi-celikler',
-    '/iletisim',
-    '/teklif-al',
-    '/kurumsal/hakkimizda',
-    '/blog',
-    '/en/blog',
-  ];
+  const pages = findPagePaths()
+    .filter((path) => !redirectedPaths.has(path))
+    .sort()
+    .flatMap((path) =>
+      getOwnTextLocales(path).map((locale) => ({
+        url: getPageUrl(path, locale),
+        changeFrequency: 'weekly' as const,
+        priority: path === '/' ? 1 : 0.8,
+        alternates: { languages: getLanguageAlternates(path) },
+      }))
+    );
 
-  const pages = paths.map((path, index) => ({
-    url: `${SITE_URL}${path === '/' ? '' : path}`,
-    changeFrequency: 'weekly' as const,
-    priority: index === 0 ? 1 : 0.8,
-  }));
-
-  const posts = getBlogPosts().flatMap(({ slug, date }) =>
-    [`/blog/${slug}`, `/en/blog/${slug}`].map((path) => ({
-      url: `${SITE_URL}${path}`,
+  // Yazılar yalnızca Türkçe ve İngilizcedir; bkz. `lib/blogMetadata.ts`.
+  const posts = getBlogPosts().flatMap(({ slug, date }) => {
+    const path = `/blog/${slug}`;
+    const tr = getPageUrl(path, 'tr');
+    const en = getPageUrl(path, 'en');
+    return [tr, en].map((url) => ({
+      url,
       lastModified: date,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
-    }))
-  );
+      alternates: { languages: { tr, en, 'x-default': tr } },
+    }));
+  });
 
   return [...pages, ...posts];
 }

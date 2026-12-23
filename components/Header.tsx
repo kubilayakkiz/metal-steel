@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTranslations, useLocale } from '@/lib/i18n/hooks';
 import { getPathWithLocale } from '@/lib/i18n/translations';
-import { productCategories } from '@/lib/productCategories';
+import { getProductDisplayName, productCategories } from '@/lib/productCategories';
 import ProductsMegaMenu from '@/components/ProductsMegaMenu';
 import ServicesMegaMenu from '@/components/ServicesMegaMenu';
 import SectorsMegaMenu from '@/components/SectorsMegaMenu';
@@ -395,10 +395,10 @@ export default function Header() {
                       <div className="pl-4 mt-2 space-y-3">
                         {productCategories.map((category) => (
                           <div key={category.slug}>
-                            <a href={getPathWithLocale(`/urunler/${category.slug}`, locale)} className="block text-white font-semibold text-sm mb-1">{category.nameTr}</a>
+                            <a href={getPathWithLocale(`/urunler/${category.slug}`, locale)} className="block text-white font-semibold text-sm mb-1">{getProductDisplayName(category, locale)}</a>
                             <div className="pl-3 space-y-1 border-l border-[#94a3b8]/30">
                               {category.products.map((product) => (
-                                <a key={product.slug} href={getPathWithLocale(`/urunler/${product.slug}`, locale)} className="block text-gray-300 hover:text-white text-sm">{product.nameTr}</a>
+                                <a key={product.slug} href={getPathWithLocale(`/urunler/${product.slug}`, locale)} className="block text-gray-300 hover:text-white text-sm">{getProductDisplayName(product, locale)}</a>
                               ))}
                             </div>
                           </div>

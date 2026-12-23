@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import type { ProductCategory } from '@/lib/productCategories';
-import { getPathWithLocale } from '@/lib/i18n/translations';
+import { getProductDisplayName, type ProductCategory } from '@/lib/productCategories';
+import { getPathWithLocale, getTranslations } from '@/lib/i18n/translations';
 import type { Locale } from '@/lib/i18n/translations';
 
 interface ProductCategoryPageProps {
@@ -13,9 +13,9 @@ const defaultHeroImage = '/urunler.jpg';
 
 export default function ProductCategoryPage({ category, heroImage = defaultHeroImage, locale = 'tr' }: ProductCategoryPageProps) {
   const path = (p: string) => getPathWithLocale(p, locale);
-  const productName = (p: { nameTr: string; nameEn?: string }) => (locale === 'en' && p.nameEn ? p.nameEn : p.nameTr);
-  const categoryName = locale === 'en' && category.nameEn ? category.nameEn : category.nameTr;
-  const categoryDesc = category.description;
+  const t = getTranslations(locale);
+  const text = t.products.categoryPage;
+  const categoryName = getProductDisplayName(category, locale);
 
   return (
     <div className="w-full min-h-screen">
@@ -33,11 +33,9 @@ export default function ProductCategoryPage({ category, heroImage = defaultHeroI
           <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 max-w-4xl">
             {categoryName}
           </h1>
-          {categoryDesc && (
-            <p className="text-xl md:text-2xl lg:text-3xl text-gray-100 max-w-3xl">
-              {categoryDesc}
-            </p>
-          )}
+          <p className="text-xl md:text-2xl lg:text-3xl text-gray-100 max-w-3xl">
+            {category.description[locale]}
+          </p>
         </div>
       </section>
 
@@ -45,7 +43,7 @@ export default function ProductCategoryPage({ category, heroImage = defaultHeroI
       <section className="py-16 md:py-24 lg:py-32 bg-white">
         <div className="w-full px-6 md:px-10 lg:px-16 xl:px-24">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#3d4f5f] text-center mb-12 md:mb-16">
-            Ürünler
+            {t.common.products}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
             {category.products.map((product) => (
@@ -57,17 +55,17 @@ export default function ProductCategoryPage({ category, heroImage = defaultHeroI
                 <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
                   <img
                     src={product.image || '/urunler.jpg'}
-                    alt={productName(product)}
+                    alt={getProductDisplayName(product, locale)}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
                 <div className="p-5">
                   <h3 className="text-lg font-bold text-[#3d4f5f] group-hover:text-[#1a1a5e] transition-colors line-clamp-2">
-                    {productName(product)}
+                    {getProductDisplayName(product, locale)}
                   </h3>
                   <p className="text-sm text-gray-500 mt-2 flex items-center gap-1 group-hover:text-[#3d4f5f] transition-colors">
-                    Detaylı bilgi
+                    {text.details}
                     <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
@@ -83,23 +81,23 @@ export default function ProductCategoryPage({ category, heroImage = defaultHeroI
       <section className="py-16 md:py-24 lg:py-32 bg-gray-50">
         <div className="w-full px-6 md:px-10 lg:px-16 xl:px-24 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-[#3d4f5f] mb-4">
-            Teklif veya bilgi almak ister misiniz?
+            {text.ctaTitle}
           </h2>
           <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-            {categoryName} ürünlerimiz hakkında detaylı bilgi ve teklif için bizimle iletişime geçin.
+            {text.ctaDescription.replace('{category}', categoryName)}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={path('/teklif-al')}
               className="px-8 py-4 bg-[#3d4f5f] text-white font-bold rounded-lg hover:bg-[#1a1a5e] transition-colors"
             >
-              Teklif Al
+              {t.common.getQuote}
             </a>
             <a
               href={path('/iletisim')}
               className="px-8 py-4 bg-transparent border-2 border-[#3d4f5f] text-[#3d4f5f] font-bold rounded-lg hover:bg-[#3d4f5f]/10 transition-colors"
             >
-              İletişime Geç
+              {t.common.floatingButton.contact}
             </a>
           </div>
         </div>

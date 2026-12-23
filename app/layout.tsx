@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingButton from "@/components/FloatingButton";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import SeoLinks from "@/components/SeoLinks";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import {
   COMPANY_BRAND,
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    url: SITE_URL,
+    url: "./",
     siteName: COMPANY_BRAND,
     title: defaultTitle,
     description: defaultDescription,
@@ -34,9 +35,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description: defaultDescription,
-  },
-  alternates: {
-    canonical: "/",
   },
 };
 
@@ -59,6 +57,7 @@ export default function RootLayout({
   return (
     <html lang="tr">
       <body suppressHydrationWarning>
+        <SeoLinks />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
