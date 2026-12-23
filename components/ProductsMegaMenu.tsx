@@ -2,7 +2,7 @@
 
 import { useTranslations } from '@/lib/i18n/hooks';
 import { getPathWithLocale } from '@/lib/i18n/translations';
-import { productCategories } from '@/lib/productCategories';
+import { getProductDisplayName, productCategories } from '@/lib/productCategories';
 import type { Locale } from '@/lib/i18n/translations';
 
 interface ProductsMegaMenuProps {
@@ -14,10 +14,6 @@ interface ProductsMegaMenuProps {
 
 export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouseLeave }: ProductsMegaMenuProps) {
   const { t } = useTranslations();
-  const categoryName = (cat: { nameTr: string; nameEn?: string }) =>
-    locale === 'en' && cat.nameEn ? cat.nameEn : cat.nameTr;
-  const productName = (p: { nameTr: string; nameEn?: string }) =>
-    locale === 'en' && p.nameEn ? p.nameEn : p.nameTr;
 
   if (!isOpen) return null;
 
@@ -66,13 +62,11 @@ export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouse
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="font-bold text-[#3d4f5f] text-xl mb-1 group-hover:text-[#1a1a5e] transition-colors">
-                      {categoryName(category)}
+                      {getProductDisplayName(category, locale)}
                     </h4>
-                    {category.description && (
-                      <p className="text-sm text-gray-500 line-clamp-2 mb-3">
-                        {category.description}
-                      </p>
-                    )}
+                    <p className="text-sm text-gray-500 line-clamp-2 mb-3">
+                      {category.description[locale]}
+                    </p>
                   </div>
                 </a>
                 <div className="space-y-1.5 mt-2">
@@ -84,7 +78,7 @@ export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouse
                     >
                       <span className="flex items-center gap-2">
                         <span className="w-1 h-1 rounded-full bg-[#3d4f5f]/40 group-hover:bg-[#3d4f5f] transition-colors flex-shrink-0" />
-                        {productName(product)}
+                        {getProductDisplayName(product, locale)}
                       </span>
                     </a>
                   ))}

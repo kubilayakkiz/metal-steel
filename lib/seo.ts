@@ -7,7 +7,7 @@ import { locales, type Locale } from '@/lib/i18n/translations';
  *
  * Her sayfa varsayılan olarak beş dilde kendi metnini gösterir ve kanonik adresi kendisidir.
  * Aşağıdaki sayfalar bazı dillerde başka bir dilin metnini gösterir; o dillerin kanonik adresi
- * metni gösterilen sayfadır. Bir sayfa çevrildiğinde ilgili listeden çıkarılmalıdır.
+ * metni gösterilen sayfadır. Bir sayfa çevrildiğinde listeden çıkarılmalıdır.
  */
 
 /** AR / RU / FR adreslerinde İngilizce metin gösteren sayfalar. */
@@ -24,13 +24,6 @@ const ENGLISH_FALLBACK_PATHS = new Set([
   '/urunler/galfan-sac',
   '/urunler/galvanil-sac',
   '/urunler/sicak-haddelenmis-asitlenmis-sac',
-]);
-
-/** AR / RU / FR adreslerinde Türkçe metin gösteren sayfalar (ProductCategoryPage). */
-const TURKISH_FALLBACK_PATHS = new Set([
-  '/urunler/boru-ve-kutu-profiller',
-  '/urunler/hadde-profil',
-  '/urunler/yassi-celikler',
 ]);
 
 /** Kanonik etiketi burada üretilmeyen bölümler: blog kendi metadata'sını (`lib/blogMetadata.ts`) kullanır. */
@@ -53,7 +46,6 @@ export function getPageUrl(path: string, locale: Locale): string {
 function getTextLocale(path: string, locale: Locale): Locale {
   if (locale === 'tr' || locale === 'en') return locale;
   if (ENGLISH_FALLBACK_PATHS.has(path)) return 'en';
-  if (TURKISH_FALLBACK_PATHS.has(path)) return 'tr';
   return locale;
 }
 

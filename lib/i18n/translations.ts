@@ -222,6 +222,11 @@ export const translations = {
     },
     // Products Pages
     products: {
+      categoryPage: {
+        details: 'Detaylı bilgi',
+        ctaTitle: 'Teklif veya bilgi almak ister misiniz?',
+        ctaDescription: '{category} ürünlerimiz hakkında detaylı bilgi ve teklif için bizimle iletişime geçin.',
+      },
       sicakHaddelenmisSac: {
         title: 'Sıcak Haddelenmiş Sac',
         subtitle: 'Yüksek kaliteli sıcak haddelenmiş sac ürünleri',
@@ -1188,6 +1193,11 @@ export const translations = {
     },
     // Products Pages
     products: {
+      categoryPage: {
+        details: 'Learn more',
+        ctaTitle: 'Would you like a quote or more information?',
+        ctaDescription: 'Contact us for detailed information and quotes about the products in our {category} category.',
+      },
       sicakHaddelenmisSac: {
         title: 'Hot Rolled Sheet',
         subtitle: 'High quality hot rolled sheet products',
@@ -2144,6 +2154,11 @@ export const translations = {
     },
     // Products Pages
     products: {
+      categoryPage: {
+        details: 'اعرف المزيد',
+        ctaTitle: 'هل ترغب في الحصول على عرض سعر أو معلومات؟',
+        ctaDescription: 'اتصل بنا للحصول على معلومات مفصلة وعروض أسعار حول منتجاتنا من فئة «{category}».',
+      },
       sicakHaddelenmisSac: {
         title: 'صفيح مدلفن ساخن',
         subtitle: 'منتجات صفيح مدلفن ساخن عالية الجودة',
@@ -3109,6 +3124,11 @@ export const translations = {
     },
     // Products Pages
     products: {
+      categoryPage: {
+        details: 'Узнать больше',
+        ctaTitle: 'Хотите получить предложение или информацию?',
+        ctaDescription: 'Свяжитесь с нами для получения подробной информации и предложений по продукции категории «{category}».',
+      },
       sicakHaddelenmisSac: {
         title: 'Горячекатаный лист',
         subtitle: 'Высококачественные продукты из горячекатаного листа',
@@ -4074,6 +4094,11 @@ export const translations = {
     },
     // Products Pages
     products: {
+      categoryPage: {
+        details: 'En savoir plus',
+        ctaTitle: 'Vous souhaitez un devis ou des informations ?',
+        ctaDescription: 'Contactez-nous pour obtenir des informations détaillées et des devis sur nos produits de la catégorie « {category} ».',
+      },
       sicakHaddelenmisSac: {
         title: 'Tôle laminée à chaud',
         subtitle: 'Produits en tôle laminée à chaud de haute qualité',
