@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingButton from "@/components/FloatingButton";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import HtmlDocument from "@/components/HtmlDocument";
 import SeoLinks from "@/components/SeoLinks";
 import ScrollToTopButton from "@/components/ScrollToTopButton";
 import {
@@ -23,18 +24,15 @@ export const metadata: Metadata = {
   title: defaultTitle,
   description: defaultDescription,
   applicationName: COMPANY_BRAND,
+  // Paylaşım başlığı ve açıklaması verilmez; Next.js her sayfanın kendi title/description değerini kullanır.
   openGraph: {
     type: "website",
     locale: "tr_TR",
     url: "./",
     siteName: COMPANY_BRAND,
-    title: defaultTitle,
-    description: defaultDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: defaultTitle,
-    description: defaultDescription,
   },
 };
 
@@ -55,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr">
+    <HtmlDocument>
       <body suppressHydrationWarning>
         <SeoLinks />
         <script
@@ -71,7 +69,7 @@ export default function RootLayout({
         <WhatsAppButton />
         <ScrollToTopButton />
       </body>
-    </html>
+    </HtmlDocument>
   );
 }
 

@@ -1,11 +1,12 @@
-'use client';
+import { getPathWithLocale, getTranslations } from '@/lib/i18n/translations';
+import { getPageMetadata } from '@/lib/pageMetadata';
 
-import { useTranslations } from '@/lib/i18n/hooks';
-import { getPathWithLocale } from '@/lib/i18n/translations';
+const locale = 'en';
+const t = getTranslations(locale);
+
+export const metadata = getPageMetadata(t.sectors.insaat, t.sectors.insaat.aboutText1);
 
 export default function InsaatPageEN() {
-  const { t, locale } = useTranslations();
-
   return (
     <div className="w-full">
       {/* Hero Section */}

@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function KareDikdortgenKutuProfilPageRU() {
-  const { locale } = useTranslations();
+const locale = 'ru';
 
+export const metadata: Metadata = {
+  title: 'Квадратный и прямоугольный профиль - Metal X Steel',
+  description:
+    'Высокопрочные квадратные и прямоугольные полые профили. Metal X поставляет сварные коробчатые профили в широком диапазоне размеров. Наша продукция соответствует стандартам EN 10219 и EN 10210.',
+};
+
+export default function KareDikdortgenKutuProfilPageRU() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

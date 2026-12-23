@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function KareDikdortgenKutuProfilPageEN() {
-  const { locale } = useTranslations();
+const locale = 'en';
 
+export const metadata: Metadata = {
+  title: 'Square and Rectangular Box Profile - Metal X Steel',
+  description:
+    'High-strength square and rectangular hollow sections. Metal X supplies welded box profiles in a wide range of sizes. Our products comply with EN 10219 and EN 10210 standards.',
+};
+
+export default function KareDikdortgenKutuProfilPageEN() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

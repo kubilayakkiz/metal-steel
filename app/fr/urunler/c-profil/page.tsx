@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function CProfilPageFR() {
-  const { locale } = useTranslations();
+const locale = 'fr';
 
+export const metadata: Metadata = {
+  title: 'Profil C - Metal X Steel',
+  description:
+    'Profils C laminés à froid. Metal X fournit des profils C dans diverses dimensions et épaisseurs. Nos produits conviennent aux applications structurelles et à la construction légère en acier.',
+};
+
+export default function CProfilPageFR() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

@@ -1,11 +1,12 @@
-'use client';
+import { getPathWithLocale, getTranslations } from '@/lib/i18n/translations';
+import { getPageMetadata } from '@/lib/pageMetadata';
 
-import { useTranslations } from '@/lib/i18n/hooks';
-import { getPathWithLocale } from '@/lib/i18n/translations';
+const locale = 'fr';
+const t = getTranslations(locale);
+
+export const metadata = getPageMetadata(t.products.insaatDemiri, t.products.insaatDemiri.aboutText1);
 
 export default function InsaatDemiriPageFR() {
-  const { t, locale } = useTranslations();
-
   return (
     <div className="w-full">
       {/* Hero Section */}

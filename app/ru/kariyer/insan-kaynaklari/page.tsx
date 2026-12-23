@@ -1,11 +1,12 @@
-'use client';
+import { getPathWithLocale, getTranslations } from '@/lib/i18n/translations';
+import { getPageMetadata } from '@/lib/pageMetadata';
 
-import { useTranslations } from '@/lib/i18n/hooks';
-import { getPathWithLocale } from '@/lib/i18n/translations';
+const locale = 'ru';
+const t = getTranslations(locale);
+
+export const metadata = getPageMetadata(t.career.insanKaynaklari, t.career.insanKaynaklari.policyText1);
 
 export default function InsanKaynaklariPage() {
-  const { t, locale } = useTranslations();
-
   return (
     <div className="w-full">
       {/* Hero Section */}

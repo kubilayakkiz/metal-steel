@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function IPEProfillerPageEN() {
-  const { locale } = useTranslations();
+const locale = 'en';
 
+export const metadata: Metadata = {
+  title: 'IPE Profiles - Metal X Steel',
+  description:
+    'Thin-flange IPE I-beam profiles. Metal X supplies IPE profiles from IPE 80 to IPE 600 in a wide range of sizes.',
+};
+
+export default function IPEProfillerPageEN() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">

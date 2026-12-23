@@ -1,12 +1,16 @@
-'use client';
-
-import { useTranslations } from '@/lib/i18n/hooks';
+import type { Metadata } from 'next';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import ProductSectionWithImage from '@/components/ProductSectionWithImage';
 
-export default function HEAProfillerPageEN() {
-  const { locale } = useTranslations();
+const locale = 'en';
 
+export const metadata: Metadata = {
+  title: 'HEA Profiles - Metal X Steel',
+  description:
+    'European standard HEA (I-beam) profiles. Metal X supplies HEA profiles from HEA 100 to HEA 1000, in compliance with EN 10365 standards.',
+};
+
+export default function HEAProfillerPageEN() {
   return (
     <div className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">
