@@ -16,7 +16,7 @@ export default function FlatSteelProductPage({ slug }: { slug: string }) {
   const specTitle = (key: typeof product.specs[number]['titleKey']) => L[key];
 
   return (
-    <div className="w-full">
+    <div lang={locale === 'tr' ? 'tr' : 'en'} className="w-full">
       <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">
         <div className="absolute inset-0">
           <img src={product.image} alt={copy.title} className="w-full h-full object-cover" />

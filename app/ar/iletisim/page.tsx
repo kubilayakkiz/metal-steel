@@ -87,7 +87,7 @@ export default function ContactPageAR() {
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2">{t.contact.phoneNumber}</h3>
                     <a href="tel:+902166066262" className="text-[#3d4f5f] hover:underline block">
-                      +90 (216) 606 62 62
+                      <span dir="ltr">+90 (216) 606 62 62</span>
                     </a>
                   </div>
                 </div>

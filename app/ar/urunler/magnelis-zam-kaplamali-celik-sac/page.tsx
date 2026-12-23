@@ -380,7 +380,7 @@ export default function MagnelisZAMPage() {
                 بالنسبة لنا، ZAM ليس مجرد منتج؛ بل هو تكامل المنتج الصحيح + التسليم الصحيح + اللوجستيات الصحيحة. 
                 وفقاً لاحتياجات مشروعك، نقدم الدعم في:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="list-disc list-inside space-y-2 ms-4">
                 <li>توجيه الجودة/السماكة/وزن الطلاء،</li>
                 <li>تحسين الحجم،</li>
                 <li>تخطيط التسليم،</li>

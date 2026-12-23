@@ -17,7 +17,7 @@ export default function DayanikliTuketimPageAR() {
             alt={t.sectors.dayanikliTuketim.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#3d4f5f]/90 via-[#3d4f5f]/80 to-[#3d4f5f]/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-l from-[#3d4f5f]/90 via-[#3d4f5f]/80 to-[#3d4f5f]/70"></div>
         </div>
         
         <div className="relative container mx-auto px-4 text-white">
@@ -220,7 +220,7 @@ export default function DayanikliTuketimPageAR() {
                 <h3 className="text-lg font-bold text-[#3d4f5f] mb-3">
                   {t.home.productsList.boyaliSac}
                 </h3>
-                <p className="text-gray-700 mb-4">
+                <p lang="en" className="text-gray-700 mb-4">
                   Painted sheets with aesthetic and protective properties used in white goods and electronic products.
                 </p>
                 <a href={getPathWithLocale('/urunler/boyali-sac', locale)} className="text-[#3d4f5f] font-semibold hover:underline">
@@ -232,7 +232,7 @@ export default function DayanikliTuketimPageAR() {
                 <h3 className="text-lg font-bold text-[#3d4f5f] mb-3">
                   {t.home.productsList.galvanizliSac}
                 </h3>
-                <p className="text-gray-700 mb-4">
+                <p lang="en" className="text-gray-700 mb-4">
                   Corrosion-resistant galvanized sheet provides long life in durable consumer products.
                 </p>
                 <a href={getPathWithLocale('/urunler/galvanizli-sac', locale)} className="text-[#3d4f5f] font-semibold hover:underline">
@@ -244,7 +244,7 @@ export default function DayanikliTuketimPageAR() {
                 <h3 className="text-lg font-bold text-[#3d4f5f] mb-3">
                   {t.home.productsList.sogukHaddelenmisSac}
                 </h3>
-                <p className="text-gray-700 mb-4">
+                <p lang="en" className="text-gray-700 mb-4">
                   Applications requiring precision production with precise tolerances and excellent surface quality.
                 </p>
                 <a href={getPathWithLocale('/urunler/soguk-haddelenmis-sac', locale)} className="text-[#3d4f5f] font-semibold hover:underline">

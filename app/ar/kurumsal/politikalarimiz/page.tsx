@@ -85,7 +85,7 @@ export default function PolitikalarimizPage() {
             alt={t.corporate.politikalarimiz.title}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#3d4f5f]/90 via-[#3d4f5f]/80 to-[#3d4f5f]/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-l from-[#3d4f5f]/90 via-[#3d4f5f]/80 to-[#3d4f5f]/70"></div>
         </div>
         
         <div className="relative container mx-auto px-4 text-white">
@@ -118,10 +118,10 @@ export default function PolitikalarimizPage() {
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#3d4f5f]/90 via-[#3d4f5f]/50 to-transparent"></div>
-                    <div className="absolute top-4 right-4 w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors">
+                    <div className="absolute top-4 end-4 w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white group-hover:bg-white/30 transition-colors">
                       {policy.icon}
                     </div>
-                    <div className="absolute bottom-4 left-4">
+                    <div className="absolute bottom-4 start-4">
                       <span className="inline-block px-3 py-1 bg-[#6dd5fb]/90 backdrop-blur-sm text-white text-xs font-semibold rounded-full">
                         {policy.standard}
                       </span>

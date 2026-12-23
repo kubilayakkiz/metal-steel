@@ -256,7 +256,7 @@ export default function BasvuruPage() {
                 <div>
                   <label htmlFor="resume" className="block text-sm font-semibold text-gray-700 mb-2">
                     {t.career.basvuru.resumeFile} <span className="text-red-500">*</span>
-                    <span className="text-gray-500 text-xs ml-2">{t.career.basvuru.resumeFormat}</span>
+                    <span className="text-gray-500 text-xs ms-2">{t.career.basvuru.resumeFormat}</span>
                   </label>
                   <div className="relative">
                     <input

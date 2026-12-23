@@ -39,7 +39,7 @@ export default function ZAMDetayPage() {
               <p>
                 <strong>Alloy Composition:</strong>
               </p>
-              <ul className="list-disc pl-6 space-y-2">
+              <ul className="list-disc ps-6 space-y-2">
                 <li>Zinc (Zn): Main protection element</li>
                 <li>Aluminum (Al): Corrosion resistance and surface stability</li>
                 <li>Magnesium (Mg): Enhanced corrosion protection and cut edge protection</li>
