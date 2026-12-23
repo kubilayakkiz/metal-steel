@@ -13,7 +13,7 @@ export default function LegalPage({ documentId }: LegalPageProps) {
 
   return (
     // Metin yalnızca Türkçe ve İngilizcedir; bkz. `getLegalDocument`.
-    <div lang={locale === 'tr' ? 'tr' : 'en'} className="w-full">
+    <div lang={locale === 'tr' ? 'tr' : 'en'} className="ltr-content w-full">
       <section className="relative py-16 md:py-24 bg-gradient-to-br from-[#3d4f5f] to-[#1a1a5e] text-white">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">{doc.title}</h1>

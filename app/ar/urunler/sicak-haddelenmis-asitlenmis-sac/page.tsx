@@ -11,7 +11,7 @@ export const metadata = getPageMetadata(sicakHaddelenmisAsitlenmisSac, sicakHadd
 
 export default function SicakHaddelenmisAsitlenmisSacPage() {
   return (
-    <div className="w-full">
+    <div className="ltr-content w-full">
       {/* Hero Section */}
       <section lang="en" className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">
         <div className="absolute inset-0">
@@ -69,7 +69,7 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
       </section>
 
       {/* Production Limits */}
-      <section className="py-16 md:py-24 bg-gray-50">
+      <section lang="en" className="py-16 md:py-24 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-8 text-center">

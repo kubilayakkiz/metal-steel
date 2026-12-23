@@ -59,14 +59,21 @@
   animation: fadeIn 0.2s ease-out both;
 }
 
-/* Arapça sayfada İngilizce kalan metin (lang="en"): sözcük ve noktalama sırası soldan sağa,
-   hiza sayfanın geri kalanı gibi sağda. */
-[dir='rtl'] [lang='en']:not(.text-center, .text-center *) {
-  text-align: right;
+/* Arapça sayfada İngilizce kalan metin (lang="en") soldan sağa akar ve sola yaslanır. */
+[dir='rtl'] [lang='en'] {
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
-[dir='rtl'] :is([lang='en'], [lang='en'] *):is(h1, h2, h3, h4, p, li, th, td, li > span) {
-  unicode-bidi: plaintext;
+/* İçeriği İngilizce olan Arapça sayfalarda (ltr-content) sabit düğmeler satır başlarını kapatmasın
+   diye soldan sağa okunan dillerdeki gibi sağda durur. */
+html[dir='rtl']:has(.ltr-content) .floating-edge {
+  direction: ltr;
+}
+
+html[dir='rtl']:has(.ltr-content) .floating-chat {
+  left: auto;
+  right: 1.5rem;
 }
 
 /* Proxima Nova Font */

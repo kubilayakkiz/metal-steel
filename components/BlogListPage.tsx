@@ -6,7 +6,7 @@ export default function BlogListPage({ locale }: { locale: Locale }) {
   const ui = blogUi[locale];
 
   return (
-    <div className="w-full">
+    <div className="ltr-content w-full">
       <section className="py-16 md:py-24 bg-gradient-to-br from-[#3d4f5f] to-[#1a1a5e] text-white">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">{ui.title}</h1>

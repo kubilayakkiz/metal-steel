@@ -27,7 +27,7 @@ function Section({ section }: { section: BlogSection }) {
           role="region"
           aria-label={section.heading}
         >
-          <table className="w-full text-left rtl:text-right text-sm md:text-base">
+          <table className="w-full text-left text-sm md:text-base">
             <thead className="bg-gray-100 text-[#3d4f5f]">
               <tr>
                 {section.table.head.map((cell) => (
@@ -95,7 +95,7 @@ export default function BlogPostPage({ slug, locale }: { slug: string; locale: L
   };
 
   return (
-    <div className="w-full">
+    <div className="ltr-content w-full">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <article>
@@ -105,7 +105,8 @@ export default function BlogPostPage({ slug, locale }: { slug: string; locale: L
             <div className="absolute inset-0 bg-gradient-to-br from-[#3d4f5f]/90 to-[#1a1a5e]/90" />
           </div>
           <div className="relative container mx-auto px-4">
-            <div className="max-w-3xl mx-auto">
+            {/* Yazılar Türkçe ya da İngilizcedir; Arapça sayfada da soldan sağa okunur. */}
+            <div dir="ltr" className="max-w-3xl mx-auto">
               <a href={path('/blog')} className="inline-block py-2 mb-4 text-gray-100 underline hover:text-white">
                 {ui.allPosts}
               </a>
@@ -115,7 +116,7 @@ export default function BlogPostPage({ slug, locale }: { slug: string; locale: L
               <p className="text-gray-100">
                 <span lang={language}>{copy.category}</span>
                 <span aria-hidden="true"> · </span>
-                <time dateTime={post.date}>{formatBlogDate(post.date, locale)}</time>
+                <time dir="auto" dateTime={post.date}>{formatBlogDate(post.date, locale)}</time>
               </p>
             </div>
           </div>
