@@ -8,6 +8,9 @@ const removedFlatSteelRedirects = [
   { source: '/urunler/gunes-enerji-santralleri', destination: '/sektorler/enerji' },
 ];
 
+/** Yönlendirilen yollar (dil öneki olmadan); `app/sitemap.ts` bunları listelemez. */
+export const redirectedPaths = new Set(removedFlatSteelRedirects.map(({ source }) => source));
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
