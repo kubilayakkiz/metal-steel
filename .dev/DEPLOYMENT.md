@@ -207,7 +207,7 @@ pm2 restart metal-website
 ```bash
 # Proje klasöründe
 nano .env.local
-# SMTP_USER, SMTP_PASSWORD, ADMIN_PASSWORD vb. ekleyin
+# SMTP_USER, SMTP_PASSWORD vb. ekleyin
 ```
 
 6. **Bellek**: Düşük RAM'de çalıştırıyorsanız:
