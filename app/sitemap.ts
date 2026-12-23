@@ -3,13 +3,21 @@ import { join } from 'node:path';
 import type { MetadataRoute } from 'next';
 import { getBlogPosts } from '@/lib/blog';
 import { getLanguageAlternates, getOwnTextLocales, getPageUrl } from '@/lib/seo';
-import { redirectedPaths } from '@/next.config';
 
 // Sayfa listesi derleme sırasında klasörlerden okunur; çalışma anında kaynak dosya aranmaz.
 export const dynamic = 'force-static';
 
 /** Türkçe sayfalar her dilde aynı yolla bulunur; dil klasörleri bu yüzden taranmaz. */
 const SKIPPED_FOLDERS = new Set(['admin', 'api', 'ar', 'en', 'fr', 'ru']);
+
+/** `next.config.ts` içinde yönlendirilen yollar (dil öneki olmadan). */
+const REDIRECTED_PATHS = new Set([
+  '/urunler/zam',
+  '/urunler/zam-detay',
+  '/urunler/asitlenmis-sac',
+  '/urunler/silisli-sac',
+  '/urunler/gunes-enerji-santralleri',
+]);
 
 function findPagePaths(path = ''): string[] {
   const entries = readdirSync(join(process.cwd(), 'app', path), { withFileTypes: true });
@@ -23,7 +31,7 @@ function findPagePaths(path = ''): string[] {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = findPagePaths()
-    .filter((path) => !redirectedPaths.has(path))
+    .filter((path) => !REDIRECTED_PATHS.has(path))
     .sort()
     .flatMap((path) =>
       getOwnTextLocales(path).map((locale) => ({
