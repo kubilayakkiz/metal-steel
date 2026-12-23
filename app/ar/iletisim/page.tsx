@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 import { useTranslations } from '@/lib/i18n/hooks';
+import { submitForm } from '@/lib/submit-form';
 import DepartmentEmails from '@/components/DepartmentEmails';
 
 export default function ContactPageAR() {
-  const { t } = useTranslations();
+  const { t, locale } = useTranslations();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -16,6 +17,7 @@ export default function ContactPageAR() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -24,29 +26,30 @@ export default function ContactPageAR() {
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      setSubmitStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        subject: '',
-        message: '',
-      });
-    } catch (error) {
+    const error = await submitForm('/api/contact', formData, locale, t.contact.error);
+
+    setIsSubmitting(false);
+    setTimeout(() => setSubmitStatus('idle'), 5000);
+    if (error) {
+      setSubmitError(error);
       setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus('idle'), 5000);
+      return;
     }
+
+    setSubmitStatus('success');
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      subject: '',
+      message: '',
+    });
   };
 
   return (
@@ -249,7 +252,7 @@ export default function ContactPageAR() {
                 )}
                 {submitStatus === 'error' && (
                   <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
-                    {t.contact.error}
+                    {submitError}
                   </div>
                 )}
               </form>

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useTranslations } from '@/lib/i18n/hooks';
+import { submitForm } from '@/lib/submit-form';
 import { getPathWithLocale } from '@/lib/i18n/translations';
 import { getProductDisplayName, getYassiProducts } from '@/lib/productCategories';
 
@@ -43,7 +44,6 @@ export default function FloatingButton() {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitStatus('idle');
-    setSubmitError('');
 
     try {
       const formDataToSend = new FormData();
@@ -59,17 +59,13 @@ export default function FloatingButton() {
         formDataToSend.append('file', formData.file);
       }
 
-      const response = await fetch('/api/quote', {
-        method: 'POST',
-        body: formDataToSend,
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || t.common.floatingButton.error);
+      const error = await submitForm('/api/quote', formDataToSend, locale, t.common.floatingButton.error);
+      if (error) {
+        setSubmitError(error);
+        setSubmitStatus('error');
+        return;
       }
-      
+
       setSubmitStatus('success');
       setFormData({
         name: '',
@@ -86,10 +82,6 @@ export default function FloatingButton() {
         setIsOpen(false);
         setSubmitStatus('idle');
       }, 2000);
-    } catch (error) {
-      console.error('Quote form error:', error);
-      setSubmitError(error instanceof Error ? error.message : t.common.floatingButton.error);
-      setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
     }
@@ -175,7 +167,7 @@ export default function FloatingButton() {
             {submitStatus === 'error' && (
               <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
                 <p className="text-red-800 font-semibold text-sm">
-                  {submitError || t.common.floatingButton.error}
+                  {submitError}
                 </p>
               </div>
             )}
