@@ -18,9 +18,8 @@
     "@tiptap/extension-underline": "^3.10.1",
     "@tiptap/react": "^3.10.1",
     "@tiptap/starter-kit": "^3.10.1",
-    "@types/nodemailer": "^7.0.3",
-    "next": "^16.1.1",
-    "nodemailer": "^7.0.10",
+    "next": "^16.5.3",
+    "nodemailer": "^10.6.11",
     "react": "^19.2.3",
     "react-dom": "^19.2.3"
   },
