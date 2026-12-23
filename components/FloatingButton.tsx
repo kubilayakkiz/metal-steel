@@ -67,7 +67,7 @@ export default function FloatingButton() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error([data.error, data.detail].filter(Boolean).join(' '));
+        throw new Error(data.error || t.common.floatingButton.error);
       }
       
       setSubmitStatus('success');

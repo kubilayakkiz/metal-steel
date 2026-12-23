@@ -42,5 +42,5 @@ export function getEmailForSubject(): string {
 }
 
 export function getSubjectLabel(subject: string): string {
-  return SUBJECT_LABELS[subject] || subject;
+  return Object.hasOwn(SUBJECT_LABELS, subject) ? SUBJECT_LABELS[subject] : subject;
 }

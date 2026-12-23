@@ -161,31 +161,13 @@ export async function sendFormMail(options: FormMailOptions) {
   return sendViaSmtp(options);
 }
 
-export function logMailError(context: string, error: unknown) {
-  const err = error as { message?: string; code?: string; response?: string; command?: string };
-  console.error(`[${context}]`, {
-    message: err?.message,
-    code: err?.code,
-    command: err?.command,
-    response: err?.response,
-    via: hasGraphConfig() ? 'graph' : 'smtp',
-    user: getSmtpUser(),
-    hasPassword: Boolean(getSmtpPassword()),
-    hasGraph: hasGraphConfig(),
-  });
-}
-
-export function getMailErrorPayload(error: unknown) {
+/** Yalnızca sunucu günlüğü için; ziyaretçiye dönülmez. */
+function getMailErrorHint(error: unknown) {
   const err = error as { message?: string; response?: string };
-  const detail = [err?.message, err?.response].filter(Boolean).join(' — ');
-  const text = detail.toLowerCase();
+  const text = [err?.message, err?.response].filter(Boolean).join(' ').toLowerCase();
 
   if (text.includes('graph')) {
-    return {
-      error:
-        'Microsoft Graph ile gönderilemedi. Entra uygulamasında Mail.Send izni ve yönetici onayı olmalı.',
-      detail,
-    };
+    return 'Microsoft Graph ile gönderilemedi. Entra uygulamasında Mail.Send izni ve yönetici onayı olmalı.';
   }
 
   if (
@@ -196,15 +178,23 @@ export function getMailErrorPayload(error: unknown) {
     text.includes('authentication unsuccessful') ||
     text.includes('invalid login')
   ) {
-    return {
-      error:
-        'Office 365 SMTP hâlâ kapalı (535). Uygulama şifresi yetmez: Security defaults temel kimliği engelliyor. Microsoft Graph bilgilerini Hostinger’a ekleyin veya Security defaults’u kapatın.',
-      detail,
-    };
+    return 'Office 365 SMTP kapalı (535). Uygulama şifresi yetmez: Security defaults temel kimliği engelliyor. Microsoft Graph bilgilerini Hostinger’a ekleyin veya Security defaults’u kapatın.';
   }
 
-  return {
-    error: 'E-posta gönderilemedi. Office 365 ayarlarını kontrol edin.',
-    detail,
-  };
+  return 'Office 365 ayarlarını kontrol edin.';
+}
+
+export function logMailError(context: string, error: unknown) {
+  const err = error as { message?: string; code?: string; response?: string; command?: string };
+  console.error(`[${context}]`, {
+    hint: getMailErrorHint(error),
+    message: err?.message,
+    code: err?.code,
+    command: err?.command,
+    response: err?.response,
+    via: hasGraphConfig() ? 'graph' : 'smtp',
+    user: getSmtpUser(),
+    hasPassword: Boolean(getSmtpPassword()),
+    hasGraph: hasGraphConfig(),
+  });
 }
