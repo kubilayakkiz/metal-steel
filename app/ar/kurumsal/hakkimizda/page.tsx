@@ -16,7 +16,7 @@ export default function HakkimizdaPageAR() {
             alt="حولنا"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#3d4f5f]/90 via-[#3d4f5f]/80 to-[#3d4f5f]/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-l from-[#3d4f5f]/90 via-[#3d4f5f]/80 to-[#3d4f5f]/70"></div>
         </div>
         
         <div className="relative container mx-auto px-4 text-white">
@@ -56,7 +56,7 @@ export default function HakkimizdaPageAR() {
       <section className="py-16 md:py-24 bg-gray-50">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <div className="bg-white p-8 md:p-12 rounded-lg shadow-lg border-l-4 border-[#3d4f5f]">
+            <div className="bg-white p-8 md:p-12 rounded-lg shadow-lg border-s-4 border-[#3d4f5f]">
               <p className="text-xl md:text-2xl text-gray-700 mb-4 leading-relaxed">
                 القيمة في توريد الصلب؛ لا تُخلق فقط في المادة، بل في القرار الصحيح والتسليم في الوقت المحدد.
               </p>
@@ -161,7 +161,7 @@ export default function HakkimizdaPageAR() {
                 سبب اختيار Magnelis؛ هو أنها تساهم في إطالة عمر الخدمة في المشاريع بسلوك الطلاء الذي يدعم الحماية حتى في مناطق 
                 السطح/القطع التي قد تحدث بعد العمليات الميدانية. لذلك، تبرز كبديل قوي في مجالات التطبيق الصعبة مثل:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="list-disc list-inside space-y-2 ms-4">
                 <li>هياكل حاملات محطات الطاقة الشمسية</li>
                 <li>المنشآت الصناعية</li>
                 <li>مشاريع البنية التحتية</li>
@@ -187,7 +187,7 @@ export default function HakkimizdaPageAR() {
               <p>
                 تهدف Metal X Steel إلى أن تكون ليس فقط شركة توفر المنتجات، بل شريك عمل يدير العملية من طرف إلى طرف:
               </p>
-              <ul className="list-disc list-inside space-y-2 ml-4">
+              <ul className="list-disc list-inside space-y-2 ms-4">
                 <li>توجيه المنتج الصحيح</li>
                 <li>الدعم الفني والتخطيط القائم على المشروع</li>
                 <li>اللوجستيات القوية وانضباط التسليم</li>
@@ -449,7 +449,7 @@ export default function HakkimizdaPageAR() {
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-8 text-center">
               رسالة المؤسس
             </h2>
-            <div className="bg-gray-50 p-8 md:p-12 rounded-lg shadow-lg border-l-4 border-[#3d4f5f]">
+            <div className="bg-gray-50 p-8 md:p-12 rounded-lg shadow-lg border-s-4 border-[#3d4f5f]">
               <div className="prose prose-lg max-w-none text-gray-700 space-y-4">
                 <p>
                   وضعنا Metal X Steel كشريك حل يصل بالمنتج الصحيح إلى المشروع في الوقت الصحيح، 

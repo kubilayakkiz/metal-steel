@@ -27,7 +27,7 @@ function Section({ section }: { section: BlogSection }) {
           role="region"
           aria-label={section.heading}
         >
-          <table className="w-full text-left text-sm md:text-base">
+          <table className="w-full text-left rtl:text-right text-sm md:text-base">
             <thead className="bg-gray-100 text-[#3d4f5f]">
               <tr>
                 {section.table.head.map((cell) => (
@@ -55,7 +55,7 @@ function Section({ section }: { section: BlogSection }) {
         </div>
       )}
       {section.list && (
-        <ul className="list-disc pl-6 space-y-2">
+        <ul className="list-disc ps-6 space-y-2">
           {section.list.map((item) => (
             <li key={item}>{item}</li>
           ))}

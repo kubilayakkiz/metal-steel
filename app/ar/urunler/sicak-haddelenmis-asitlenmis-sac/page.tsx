@@ -13,7 +13,7 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
   return (
     <div className="w-full">
       {/* Hero Section */}
-      <section className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">
+      <section lang="en" className="relative py-20 md:py-32 lg:py-40 overflow-hidden text-white">
         <div className="absolute inset-0">
           <img 
             src="/products/asitlenmis-sac.png" 
@@ -33,7 +33,7 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
       </section>
 
       {/* About Product */}
-      <section className="py-16 md:py-24 bg-white">
+      <section lang="en" className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="mb-8 rounded-lg overflow-hidden shadow-lg relative h-[300px] md:h-[400px]">
@@ -177,7 +177,7 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
       </section>
 
       {/* Quality Standards */}
-      <section className="py-16 md:py-24 bg-white">
+      <section lang="en" className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-8 text-center">
@@ -311,7 +311,7 @@ export default function SicakHaddelenmisAsitlenmisSacPage() {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               {t.common.contactUs}
             </h2>
-            <p className="text-xl mb-8 text-gray-100">
+            <p lang="en" className="text-xl mb-8 text-gray-100">
               Contact us for detailed information and quotes about our hot rolled pickled sheet products.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

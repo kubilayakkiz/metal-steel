@@ -59,6 +59,16 @@
   animation: fadeIn 0.2s ease-out both;
 }
 
+/* Arapça sayfada İngilizce kalan metin (lang="en"): sözcük ve noktalama sırası soldan sağa,
+   hiza sayfanın geri kalanı gibi sağda. */
+[dir='rtl'] [lang='en']:not(.text-center, .text-center *) {
+  text-align: right;
+}
+
+[dir='rtl'] :is([lang='en'], [lang='en'] *):is(h1, h2, h3, h4, p, li, th, td, li > span) {
+  unicode-bidi: plaintext;
+}
+
 /* Proxima Nova Font */
 @font-face {
   font-family: 'Proxima Nova';

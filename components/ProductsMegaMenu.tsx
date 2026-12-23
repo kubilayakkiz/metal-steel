@@ -34,7 +34,7 @@ export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouse
               className="text-sm font-semibold text-[#3d4f5f] hover:text-[#1a1a5e] transition-colors flex items-center gap-1"
             >
               {locale === 'en' ? 'View all products' : 'Tüm ürünleri gör'}
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </a>
@@ -74,7 +74,7 @@ export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouse
                     <a
                       key={product.slug}
                       href={getPathWithLocale(`/urunler/${product.slug}`, locale)}
-                      className="block text-base text-gray-600 hover:text-[#3d4f5f] hover:translate-x-1 transition-all duration-150 py-0.5"
+                      className="block text-base text-gray-600 hover:text-[#3d4f5f] hover:translate-x-1 rtl:hover:-translate-x-1 transition-all duration-150 py-0.5"
                     >
                       <span className="flex items-center gap-2">
                         <span className="w-1 h-1 rounded-full bg-[#3d4f5f]/40 group-hover:bg-[#3d4f5f] transition-colors flex-shrink-0" />
@@ -88,7 +88,7 @@ export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouse
                       className="inline-flex items-center gap-1 text-base font-medium text-[#3d4f5f] hover:text-[#1a1a5e] mt-2"
                     >
                       +{category.products.length - 12} {locale === 'en' ? 'more' : 'daha'}
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </a>

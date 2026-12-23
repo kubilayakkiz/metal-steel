@@ -337,7 +337,7 @@ export default function TeklifAlPageAR() {
       </section>
 
       {/* Bilgi Section */}
-      <section className="py-16 md:py-24 bg-white">
+      <section lang="en" className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="bg-gray-50 p-8 rounded-lg shadow-md mb-8">
@@ -411,7 +411,7 @@ export default function TeklifAlPageAR() {
           <div className="absolute inset-0 bg-[#3d4f5f]/80"></div>
         </div>
         <div className="relative container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
+          <div lang="en" className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Have Questions?
             </h2>

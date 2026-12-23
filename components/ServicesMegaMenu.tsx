@@ -43,7 +43,7 @@ export default function ServicesMegaMenu({ locale, isOpen, onMouseEnter, onMouse
               className="text-sm font-semibold text-[#3d4f5f] hover:text-[#1a1a5e] transition-colors flex items-center gap-1"
             >
               {locale === 'en' ? 'View all services' : 'Tüm hizmetleri gör'}
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </a>
@@ -69,7 +69,7 @@ export default function ServicesMegaMenu({ locale, isOpen, onMouseEnter, onMouse
                   </h4>
                   <p className="text-sm text-gray-500 mt-1 flex items-center gap-1">
                     {locale === 'en' ? 'Learn more' : 'Detaylı bilgi'}
-                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </p>

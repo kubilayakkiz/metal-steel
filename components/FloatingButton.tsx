@@ -89,12 +89,12 @@ export default function FloatingButton() {
 
   return (
     <>
-      {/* Floating Button - Küçük ikon butonu, sağa bitişik */}
-      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-50 group">
+      {/* Floating Button - Küçük ikon butonu, satır sonu kenarına bitişik (RTL'de sol) */}
+      <div className="fixed end-0 top-1/2 -translate-y-1/2 z-50 group">
         {/* Icon Button */}
         <button
           onClick={() => setIsOpen(true)}
-          className="bg-gradient-to-b from-[#3d4f5f]/30 to-[#1a16a8]/30 hover:from-[#3d4f5f] hover:to-[#1a16a8] text-white/70 hover:text-white shadow-[0_4px_20px_rgba(38,29,207,0.2)] hover:shadow-[0_6px_30px_rgba(38,29,207,0.6)] transition-all duration-300 transform hover:translate-x-[-4px] group rounded-l-2xl border-l-2 border-white/10 hover:border-white/30 backdrop-blur-sm px-4 py-6 flex flex-col items-center gap-3"
+          className="bg-gradient-to-b from-[#3d4f5f]/30 to-[#1a16a8]/30 hover:from-[#3d4f5f] hover:to-[#1a16a8] text-white/70 hover:text-white shadow-[0_4px_20px_rgba(38,29,207,0.2)] hover:shadow-[0_6px_30px_rgba(38,29,207,0.6)] transition-all duration-300 transform hover:translate-x-[-4px] rtl:hover:translate-x-[4px] group rounded-s-2xl border-s-2 border-white/10 hover:border-white/30 backdrop-blur-sm px-4 rtl:max-md:px-1 py-6 flex flex-col items-center gap-3"
           aria-label={t.common.floatingButton.getQuote}
         >
           <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,8 +119,8 @@ export default function FloatingButton() {
 
       {/* Slide-out Panel */}
       <div
-        className={`fixed right-0 top-0 h-full w-full md:w-1/2 shadow-2xl z-50 transition-transform duration-300 ease-in-out overflow-y-auto ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed end-0 top-0 h-full w-full md:w-1/2 shadow-2xl z-50 transition-transform duration-300 ease-in-out overflow-y-auto ${
+          isOpen ? 'translate-x-0' : 'translate-x-full rtl:-translate-x-full'
         }`}
       >
         <div className="relative h-full">

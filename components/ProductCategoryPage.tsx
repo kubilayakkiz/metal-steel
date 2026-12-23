@@ -66,7 +66,7 @@ export default function ProductCategoryPage({ category, heroImage = defaultHeroI
                   </h3>
                   <p className="text-sm text-gray-500 mt-2 flex items-center gap-1 group-hover:text-[#3d4f5f] transition-colors">
                     {text.details}
-                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 rtl:rotate-180 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </p>

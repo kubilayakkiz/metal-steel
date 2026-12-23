@@ -35,7 +35,7 @@ export default function Footer() {
               <div>
                 <p className="text-gray-300 text-xs mb-1">{t.common.phone || 'Telefon'}</p>
                 <a href={`tel:${COMPANY_PHONE_TEL}`} className="text-white font-semibold hover:text-[#6dd5fb] transition-colors block">
-                  {COMPANY_PHONE_DISPLAY}
+                  <span dir="ltr">{COMPANY_PHONE_DISPLAY}</span>
                 </a>
               </div>
             </div>
@@ -127,7 +127,7 @@ export default function Footer() {
             <div className="space-y-4">
               <div>
                 <h4 className="font-semibold mb-2 text-white text-sm">{t.common.products || 'Ürünler'}</h4>
-                <ul className="space-y-2 text-sm text-gray-300 pl-2">
+                <ul className="space-y-2 text-sm text-gray-300 ps-2">
                   <li>
                     <a href={getPathWithLocale('/urunler/yassi-celikler', locale)} className="hover:text-white transition-colors font-medium">
                       Yassı Çelikler
@@ -147,7 +147,7 @@ export default function Footer() {
               </div>
               <div>
                 <h4 className="font-semibold mb-2 text-white text-sm">{t.common.services || 'Hizmetler'}</h4>
-                <ul className="space-y-2 text-sm text-gray-300 pl-2">
+                <ul className="space-y-2 text-sm text-gray-300 ps-2">
                   <li>
                     <a href={getPathWithLocale('/hizmetler/celik-servis-hizmetleri', locale)} className="hover:text-white transition-colors">
                       {t.home.servicesList.celikServis || 'Çelik Servis Hizmetleri'}
@@ -228,7 +228,7 @@ export default function Footer() {
         <div className="border-t border-[#6dd5fb]/30 pt-4 md:pt-6 mt-6 md:mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 text-xs md:text-sm text-gray-300">
             <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
-              <span>&copy; 2026 Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.</span>
+              <span dir="ltr">&copy; 2026 Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.</span>
               <span className="hidden md:inline">•</span>
               <a href={getPathWithLocale('/bilgi-toplumu-hizmetleri', locale)} className="hover:text-white transition-colors">
                 {t.common.informationSocietyServices || 'Bilgi Toplumu Hizmetleri'}

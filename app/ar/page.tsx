@@ -256,7 +256,7 @@ export default function HomeEN() {
         <div className="relative container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center">
             <h3 className="text-[#3d4f5f] font-bold text-lg mb-2">
-              Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.
+              <span dir="ltr">Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.</span>
             </h3>
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-4">
               {t.home.newsletter.title}

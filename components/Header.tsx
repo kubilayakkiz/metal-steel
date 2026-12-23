@@ -114,7 +114,7 @@ export default function Header() {
                   </svg>
                 </button>
                 {openDropdown === 'kurumsal-top' && (
-                  <div className="absolute top-full left-0 mt-0 pt-2 bg-[#3d4f5f] border border-[#94a3b8]/30 rounded shadow-lg py-2 min-w-[200px] z-50">
+                  <div className="absolute top-full start-0 mt-0 pt-2 bg-[#3d4f5f] border border-[#94a3b8]/30 rounded shadow-lg py-2 min-w-[200px] z-50">
                     <a href={getPathWithLocale('/kurumsal/hakkimizda', locale)} className="block px-4 py-2 hover:bg-[#94a3b8]/20 transition-colors">
                       {t.common.about_us || 'Hakkımızda'}
                     </a>
@@ -144,7 +144,7 @@ export default function Header() {
                   </svg>
                 </button>
                 {openDropdown === 'kariyer' && (
-                  <div className="absolute top-full left-0 mt-0 pt-2 bg-[#3d4f5f] border border-[#94a3b8]/30 rounded shadow-lg py-2 min-w-[200px] z-50">
+                  <div className="absolute top-full start-0 mt-0 pt-2 bg-[#3d4f5f] border border-[#94a3b8]/30 rounded shadow-lg py-2 min-w-[200px] z-50">
                     <a href={getPathWithLocale('/kariyer/neden-metal-x', locale)} className="block px-4 py-2 hover:bg-[#94a3b8]/20 transition-colors">
                         {t.common.why_metal_x || 'Neden Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.'}
                     </a>
@@ -161,7 +161,7 @@ export default function Header() {
             </div>
 
             {/* Social Media Icons */}
-            <div className="hidden lg:flex items-center gap-4 border-l border-[#94a3b8]/30 pl-6">
+            <div className="hidden lg:flex items-center gap-4 border-s border-[#94a3b8]/30 ps-6">
               <a href="#" className="hover:text-gray-300 transition-colors" aria-label="LinkedIn">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -186,7 +186,7 @@ export default function Header() {
 
             {/* Language Selector */}
             <div 
-              className="relative border-l border-[#94a3b8]/30 pl-3 md:pl-6"
+              className="relative border-s border-[#94a3b8]/30 ps-3 md:ps-6"
               onMouseEnter={() => setOpenDropdown('language')}
               onMouseLeave={handleMouseLeave}
             >
@@ -201,7 +201,7 @@ export default function Header() {
                 </svg>
               </button>
               {openDropdown === 'language' && (
-                <div className="absolute top-full right-0 mt-0 pt-2 bg-[#3d4f5f] border border-[#94a3b8]/30 rounded shadow-lg py-2 min-w-[180px] z-50">
+                <div className="absolute top-full end-0 mt-0 pt-2 bg-[#3d4f5f] border border-[#94a3b8]/30 rounded shadow-lg py-2 min-w-[180px] z-50">
                   <a href={getPathWithLocale(pathname, 'tr')} className="flex items-center gap-2 px-4 py-2 hover:bg-[#94a3b8]/20 transition-colors">
                     <img src="https://flagcdn.com/w40/tr.png" alt="" className="w-5 h-[14px] object-cover rounded-sm" />
                     Türkçe
@@ -235,7 +235,7 @@ export default function Header() {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="flex items-center pr-2 md:pr-4">
+            <div className="flex items-center pe-2 md:pe-4">
               <a href={getPathWithLocale('/', locale)} className="flex items-center">
                 <img 
                   src="/LogoMetalSteelWhite.png" 
@@ -308,7 +308,7 @@ export default function Header() {
                 {t.common.contact || 'İletişim'}
               </a>
               <button 
-                className="hover:text-gray-300 transition-colors ml-2" 
+                className="hover:text-gray-300 transition-colors ms-2" 
                 aria-label={t.common.search || 'Ara'}
                 onClick={() => setIsSearchOpen(true)}
               >
@@ -347,7 +347,7 @@ export default function Header() {
                       </svg>
                     </button>
                     {openDropdown === 'kurumsal-mobile-top' && (
-                      <div className="pl-4 mt-2 space-y-2">
+                      <div className="ps-4 mt-2 space-y-2">
                         <a href={getPathWithLocale('/kurumsal/hakkimizda', locale)} className="block text-gray-300 hover:text-white text-sm">{t.common.about_us || 'Hakkımızda'}</a>
                         <a href={getPathWithLocale('/kurumsal/politikalarimiz', locale)} className="block text-gray-300 hover:text-white text-sm">{t.common.our_policies || 'Politikalarımız'}</a>
                         <a href={getPathWithLocale('/kurumsal/kurumsal-kimlik', locale)} className="block text-gray-300 hover:text-white text-sm">{t.common.corporate_identity || 'Kurumsal Kimlik'}</a>
@@ -365,7 +365,7 @@ export default function Header() {
                       </svg>
                     </button>
                     {openDropdown === 'kariyer-mobile' && (
-                      <div className="pl-4 mt-2 space-y-2">
+                      <div className="ps-4 mt-2 space-y-2">
                         <a href={getPathWithLocale('/kariyer/neden-metal-x', locale)} className="block text-gray-300 hover:text-white text-sm">{t.common.why_metal_x || 'Neden Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.'}</a>
                         <a href={getPathWithLocale('/kariyer/insan-kaynaklari', locale)} className="block text-gray-300 hover:text-white text-sm">{t.common.human_resources || 'İnsan Kaynakları'}</a>
                         <a href={getPathWithLocale('/kariyer/basvuru', locale)} className="block text-gray-300 hover:text-white text-sm">{t.common.application || 'Başvuru'}</a>
@@ -392,11 +392,11 @@ export default function Header() {
                       </svg>
                     </button>
                     {openDropdown === 'urunler-mobile' && (
-                      <div className="pl-4 mt-2 space-y-3">
+                      <div className="ps-4 mt-2 space-y-3">
                         {productCategories.map((category) => (
                           <div key={category.slug}>
                             <a href={getPathWithLocale(`/urunler/${category.slug}`, locale)} className="block text-white font-semibold text-sm mb-1">{getProductDisplayName(category, locale)}</a>
-                            <div className="pl-3 space-y-1 border-l border-[#94a3b8]/30">
+                            <div className="ps-3 space-y-1 border-s border-[#94a3b8]/30">
                               {category.products.map((product) => (
                                 <a key={product.slug} href={getPathWithLocale(`/urunler/${product.slug}`, locale)} className="block text-gray-300 hover:text-white text-sm">{getProductDisplayName(product, locale)}</a>
                               ))}
@@ -417,7 +417,7 @@ export default function Header() {
                       </svg>
                     </button>
                     {openDropdown === 'hizmetler-mobile' && (
-                      <div className="pl-4 mt-2 space-y-2">
+                      <div className="ps-4 mt-2 space-y-2">
                         <a href={getPathWithLocale('/hizmetler/celik-servis-hizmetleri', locale)} className="block text-gray-300 hover:text-white text-sm">{t.home.servicesList.celikServis || 'Çelik Servis Hizmetleri'}</a>
                         <a href={getPathWithLocale('/hizmetler/musteri-teknik-hizmetleri', locale)} className="block text-gray-300 hover:text-white text-sm">{t.home.servicesList.musteriTeknik || 'Müşteri Teknik Hizmetleri'}</a>
                       </div>
@@ -434,7 +434,7 @@ export default function Header() {
                     </svg>
                   </button>
                   {openDropdown === 'sektorler-mobile' && (
-                    <div className="pl-4 mt-2 space-y-2">
+                    <div className="ps-4 mt-2 space-y-2">
                             <a href={getPathWithLocale('/sektorler/otomotiv', locale)} className="block text-gray-300 hover:text-white">{t.home.sectorsList.otomotiv || 'Otomotiv'}</a>
                             <a href={getPathWithLocale('/sektorler/dayanikli-tuketim', locale)} className="block text-gray-300 hover:text-white">{t.home.sectorsList.dayanikliTuketim || 'Dayanıklı Tüketim'}</a>
                             <a href={getPathWithLocale('/sektorler/enerji', locale)} className="block text-gray-300 hover:text-white">{t.home.sectorsList.enerji || 'Enerji'}</a>
@@ -516,7 +516,7 @@ export default function Header() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={locale === 'en' ? 'Search products, services, sectors...' : 'Ürünler, hizmetler, sektörler ara...'}
-                  className="w-full px-4 py-3 pr-12 border-2 border-gray-300 rounded-lg focus:border-[#3d4f5f] focus:outline-none text-gray-900"
+                  className="w-full px-4 py-3 pe-12 border-2 border-gray-300 rounded-lg focus:border-[#3d4f5f] focus:outline-none text-gray-900"
                   autoFocus
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && searchQuery.trim()) {
@@ -529,7 +529,7 @@ export default function Header() {
                 />
                 <button
                   onClick={handleSearch}
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 p-2 text-[#3d4f5f] hover:bg-[#3d4f5f]/10 rounded transition-colors"
+                  className="absolute end-2 top-1/2 transform -translate-y-1/2 p-2 text-[#3d4f5f] hover:bg-[#3d4f5f]/10 rounded transition-colors"
                   aria-label={t.common.search || 'Ara'}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
