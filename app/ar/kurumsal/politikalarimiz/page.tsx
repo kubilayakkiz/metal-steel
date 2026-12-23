@@ -139,8 +139,8 @@ export default function PolitikalarimizPage() {
 
                     {/* Principles */}
                     <div className="border-t border-gray-200 pt-6">
-                      <h3 className="text-sm font-semibold text-[#3d4f5f] mb-4 uppercase tracking-wide">
-                        Core Principles
+                      <h3 className="text-sm font-semibold text-[#3d4f5f] mb-4">
+                        {t.corporate.politikalarimiz.principlesTitle}
                       </h3>
                       <ul className="space-y-3">
                         {policy.principles.map((principle, idx) => (

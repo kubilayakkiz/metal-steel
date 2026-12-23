@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTranslations } from '@/lib/i18n/hooks';
 
 interface SliderButton {
   text: string;
@@ -28,6 +29,7 @@ function isVideoSlide(slide: SliderSlide) {
 }
 
 export default function Slider({ images, autoPlayInterval = 5000 }: SliderProps) {
+  const { t } = useTranslations();
   const [currentIndex, setCurrentIndex] = useState(0);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
 
@@ -159,7 +161,7 @@ export default function Slider({ images, autoPlayInterval = 5000 }: SliderProps)
           <button
             onClick={goToPrevious}
             className="absolute start-4 top-1/2 -translate-y-1/2 z-30 bg-white/80 hover:bg-white text-[#3d4f5f] p-3 rounded-full transition-all duration-300 shadow-lg hover:scale-110"
-            aria-label="Previous slide"
+            aria-label={t.common.slider.previous}
           >
             <svg className="w-6 h-6 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -168,7 +170,7 @@ export default function Slider({ images, autoPlayInterval = 5000 }: SliderProps)
           <button
             onClick={goToNext}
             className="absolute end-4 top-1/2 -translate-y-1/2 z-30 bg-white/80 hover:bg-white text-[#3d4f5f] p-3 rounded-full transition-all duration-300 shadow-lg hover:scale-110"
-            aria-label="Next slide"
+            aria-label={t.common.slider.next}
           >
             <svg className="w-6 h-6 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -188,7 +190,7 @@ export default function Slider({ images, autoPlayInterval = 5000 }: SliderProps)
                   ? 'bg-[#3d4f5f] w-8 h-3'
                   : 'bg-white/60 hover:bg-white/80 w-3 h-3'
               }`}
-              aria-label={`Go to slide ${index + 1}`}
+              aria-label={t.common.slider.goTo.replace('{number}', String(index + 1))}
             />
           ))}
         </div>

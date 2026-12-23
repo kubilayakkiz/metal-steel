@@ -118,7 +118,7 @@ export default function TeklifAlPageAR() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Kişisel Bilgiler */}
                 <div className="bg-gray-50 p-6 rounded-lg">
-                  <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">Personal Information</h3>
+                  <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">{t.common.floatingButton.personalInfo}</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
@@ -184,7 +184,7 @@ export default function TeklifAlPageAR() {
 
                 {/* Ürün/Hizmet Bilgileri */}
                 <div className="bg-gray-50 p-6 rounded-lg">
-                  <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">Product/Service Information</h3>
+                  <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">{t.common.floatingButton.productServiceInfo}</h3>
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="productType" className="block text-sm font-semibold text-gray-700 mb-2">
@@ -198,7 +198,7 @@ export default function TeklifAlPageAR() {
                         onChange={handleChange}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3d4f5f] focus:border-transparent transition-all outline-none bg-white"
                       >
-                        <option value="">Select</option>
+                        <option value="">{t.common.floatingButton.select}</option>
                         <optgroup label={t.common.products}>
                           {getYassiProducts().map((product) => (
                             <option key={product.slug} value={product.slug}>
@@ -225,7 +225,7 @@ export default function TeklifAlPageAR() {
                         value={formData.quantity}
                         onChange={handleChange}
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3d4f5f] focus:border-transparent transition-all outline-none"
-                        placeholder="E.g: 100 tons, 500 m², etc."
+                        placeholder={t.common.floatingButton.quantityPlaceholder}
                       />
                     </div>
                     <div>
@@ -247,7 +247,7 @@ export default function TeklifAlPageAR() {
 
                 {/* Ek Bilgiler */}
                 <div className="bg-gray-50 p-6 rounded-lg">
-                  <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">Additional Information</h3>
+                  <h3 className="text-xl font-bold text-[#3d4f5f] mb-4">{t.common.floatingButton.additionalInfo}</h3>
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
@@ -337,17 +337,15 @@ export default function TeklifAlPageAR() {
       </section>
 
       {/* Bilgi Section */}
-      <section lang="en" className="py-16 md:py-24 bg-white">
+      <section className="py-16 md:py-24 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="bg-gray-50 p-8 rounded-lg shadow-md mb-8">
               <h2 className="text-2xl md:text-3xl font-bold text-[#3d4f5f] mb-4">
-                Why Work With Us?
+                {t.getQuote.whyUs.title}
               </h2>
               <div className="space-y-4 text-gray-700">
-                <p>
-                  As Metal X Endüstriyel San. ve Tic. LTD. ŞTİ., we offer our customers the highest quality products and services with years of experience in the steel sector. To prepare a special quote for you, just fill out the form above.
-                </p>
+                <p>{t.getQuote.whyUs.text}</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 bg-[#3d4f5f]/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
@@ -356,8 +354,8 @@ export default function TeklifAlPageAR() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900 mb-1">Quick Response</h3>
-                      <p className="text-sm text-gray-600">We prepare a special quote for you within 24 hours</p>
+                      <h3 className="font-bold text-gray-900 mb-1">{t.getQuote.whyUs.quickResponse}</h3>
+                      <p className="text-sm text-gray-600">{t.getQuote.whyUs.quickResponseDesc}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -367,8 +365,8 @@ export default function TeklifAlPageAR() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900 mb-1">Quality Products</h3>
-                      <p className="text-sm text-gray-600">Quality guarantee in accordance with international standards</p>
+                      <h3 className="font-bold text-gray-900 mb-1">{t.getQuote.whyUs.qualityProducts}</h3>
+                      <p className="text-sm text-gray-600">{t.getQuote.whyUs.qualityProductsDesc}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -378,8 +376,8 @@ export default function TeklifAlPageAR() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900 mb-1">Competitive Prices</h3>
-                      <p className="text-sm text-gray-600">We are at your service with the best price guarantee</p>
+                      <h3 className="font-bold text-gray-900 mb-1">{t.getQuote.whyUs.competitivePrices}</h3>
+                      <p className="text-sm text-gray-600">{t.getQuote.whyUs.competitivePricesDesc}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -389,8 +387,8 @@ export default function TeklifAlPageAR() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-bold text-gray-900 mb-1">Fast Delivery</h3>
-                      <p className="text-sm text-gray-600">On-time and safe delivery guarantee</p>
+                      <h3 className="font-bold text-gray-900 mb-1">{t.getQuote.whyUs.fastDelivery}</h3>
+                      <p className="text-sm text-gray-600">{t.getQuote.whyUs.fastDeliveryDesc}</p>
                     </div>
                   </div>
                 </div>
@@ -405,21 +403,21 @@ export default function TeklifAlPageAR() {
         <div className="absolute inset-0">
           <img 
             src="/bizimleiletisimegecin.jpg" 
-            alt="Contact Us"
+            alt={t.common.contactUs}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[#3d4f5f]/80"></div>
         </div>
         <div className="relative container mx-auto px-4">
-          <div lang="en" className="max-w-4xl mx-auto text-center">
+          <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Have Questions?
+              {t.getQuote.contactCta.title}
             </h2>
             <p className="text-xl mb-8 text-gray-100">
-              If you prefer to contact us directly instead of filling out the quote form, click the button below.
+              {t.getQuote.contactCta.text}
             </p>
             <a href={getPathWithLocale('/iletisim', locale)} className="inline-block px-8 py-4 bg-white text-[#3d4f5f] font-bold rounded-lg hover:bg-gray-100 transition-colors">
-              Go to Contact Page
+              {t.getQuote.contactCta.button}
             </a>
           </div>
         </div>

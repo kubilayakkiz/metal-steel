@@ -322,7 +322,7 @@ export default function Header() {
             <button 
               className="lg:hidden text-white p-2"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Menu"
+              aria-label={t.common.menu}
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -515,7 +515,7 @@ export default function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={locale === 'en' ? 'Search products, services, sectors...' : 'Ürünler, hizmetler, sektörler ara...'}
+                  placeholder={t.common.searchPlaceholder}
                   className="w-full px-4 py-3 pe-12 border-2 border-gray-300 rounded-lg focus:border-[#3d4f5f] focus:outline-none text-gray-900"
                   autoFocus
                   onKeyDown={(e) => {
@@ -539,10 +539,7 @@ export default function Header() {
               </div>
               {searchQuery && (
                 <div className="mt-4 text-sm text-gray-600">
-                  {locale === 'en' 
-                    ? `Searching for: "${searchQuery}"`
-                    : `Aranıyor: "${searchQuery}"`
-                  }
+                  {t.common.searchingFor.replace('{query}', () => searchQuery)}
                 </div>
               )}
             </div>

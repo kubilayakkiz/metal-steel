@@ -85,6 +85,21 @@ export const translations = {
         phonePlaceholder: '0 (5XX) XXX XX XX',
         emailPlaceholder: 'ornek@email.com',
       },
+      menu: 'Menü',
+      searchPlaceholder: 'Ürünler, hizmetler, sektörler ara...',
+      searchingFor: 'Aranıyor: "{query}"',
+      megaMenu: {
+        viewAllProducts: 'Tüm ürünleri gör',
+        viewAllServices: 'Tüm hizmetleri gör',
+        viewAllSectors: 'Tüm sektörleri gör',
+        details: 'Detaylı bilgi',
+        moreItems: '+{count} daha',
+      },
+      slider: {
+        previous: 'Önceki slayt',
+        next: 'Sonraki slayt',
+        goTo: '{number}. slayta git',
+      },
     },
     // Home Page
     home: {
@@ -635,6 +650,10 @@ export const translations = {
         processabilityDesc: 'Kolay kesme, bükme ve şekillendirme yeteneği. Karmaşık tasarımların üretiminde esneklik sağlar.',
         ctaTitle: 'Bizimle İletişime Geçin',
         ctaDescription: 'Dayanıklı tüketim sektörü için çelik çözümlerimiz hakkında daha fazla bilgi almak veya teklif almak için bizimle iletişime geçin.',
+        relatedProductsTitle: 'Dayanıklı Tüketim Sektörü İçin İlgili Ürünler',
+        boyaliSacDesc: 'Estetik ve koruyucu özellikleri ile beyaz eşya ve elektronik ürünlerde kullanılan boyalı saclar.',
+        galvanizliSacDesc: 'Korozyona dayanıklı galvanizli sac, dayanıklı tüketim ürünlerinde uzun ömür sağlar.',
+        sogukHaddelenmisSacDesc: 'Hassas toleranslar ve mükemmel yüzey kalitesi ile hassas üretim gerektiren uygulamalar.',
       },
       enerji: {
         title: 'Enerji Sektörü',
@@ -780,6 +799,7 @@ export const translations = {
           ],
           standard: 'Sürdürülebilirlik',
         },
+        principlesTitle: 'Temel Prensipleri',
       },
       kurumsalKimlik: {
         title: 'Kurumsal Kimlik',
@@ -875,6 +895,23 @@ export const translations = {
       sending: 'Gönderiliyor...',
       success: 'Teklif talebiniz başarıyla gönderildi!',
       error: 'Bir hata oluştu. Lütfen tekrar deneyin.',
+      whyUs: {
+        title: 'Neden Bizimle Çalışmalısınız?',
+        text: 'Metal X Endüstriyel San. ve Tic. LTD. ŞTİ. olarak, çelik sektöründe yılların verdiği deneyimle müşterilerimize en kaliteli ürünleri ve hizmetleri sunuyoruz. Size özel teklif hazırlamak için yukarıdaki formu doldurmanız yeterli.',
+        quickResponse: 'Hızlı Yanıt',
+        quickResponseDesc: '24 saat içinde size özel teklif hazırlıyoruz',
+        qualityProducts: 'Kaliteli Ürünler',
+        qualityProductsDesc: 'Uluslararası standartlarda kalite garantisi',
+        competitivePrices: 'Rekabetçi Fiyatlar',
+        competitivePricesDesc: 'En uygun fiyat garantisi ile hizmetinizdeyiz',
+        fastDelivery: 'Hızlı Teslimat',
+        fastDeliveryDesc: 'Zamanında ve güvenli teslimat garantisi',
+      },
+      contactCta: {
+        title: 'Sorularınız mı var?',
+        text: 'Teklif formunu doldurmak yerine doğrudan bizimle iletişime geçmek isterseniz, aşağıdaki butona tıklayın.',
+        button: 'İletişim Sayfasına Git',
+      },
     },
     // Career Pages
     career: {
@@ -1067,6 +1104,21 @@ export const translations = {
         companyPlaceholder: 'Company or Business Name',
         phonePlaceholder: '0 (5XX) XXX XX XX',
         emailPlaceholder: 'example@email.com',
+      },
+      menu: 'Menu',
+      searchPlaceholder: 'Search products, services, sectors...',
+      searchingFor: 'Searching for: "{query}"',
+      megaMenu: {
+        viewAllProducts: 'View all products',
+        viewAllServices: 'View all services',
+        viewAllSectors: 'View all sectors',
+        details: 'Learn more',
+        moreItems: '+{count} more',
+      },
+      slider: {
+        previous: 'Previous slide',
+        next: 'Next slide',
+        goTo: 'Go to slide {number}',
       },
     },
     home: {
@@ -1617,6 +1669,10 @@ export const translations = {
         processabilityDesc: 'Easy cutting, bending and shaping capability. Provides flexibility in the production of complex designs.',
         ctaTitle: 'Contact Us',
         ctaDescription: 'Contact us to learn more about our steel solutions for the durable consumer goods sector or to get a quote.',
+        relatedProductsTitle: 'Related Products for the Durable Consumer Goods Sector',
+        boyaliSacDesc: 'Painted sheets with aesthetic and protective properties used in white goods and electronic products.',
+        galvanizliSacDesc: 'Corrosion-resistant galvanized sheet provides long life in durable consumer products.',
+        sogukHaddelenmisSacDesc: 'Applications requiring precision production with precise tolerances and excellent surface quality.',
       },
       enerji: {
         title: 'Energy Sector',
@@ -1762,6 +1818,7 @@ export const translations = {
           ],
           standard: 'Sustainability',
         },
+        principlesTitle: 'Core Principles',
       },
       kurumsalKimlik: {
         title: 'Corporate Identity',
@@ -1957,6 +2014,23 @@ export const translations = {
       sending: 'Sending...',
       success: 'Your quote request has been sent successfully!',
       error: 'An error occurred. Please try again.',
+      whyUs: {
+        title: 'Why Work With Us?',
+        text: 'As Metal X Endüstriyel San. ve Tic. LTD. ŞTİ., we offer our customers the highest quality products and services with years of experience in the steel sector. To prepare a special quote for you, just fill out the form above.',
+        quickResponse: 'Quick Response',
+        quickResponseDesc: 'We prepare a special quote for you within 24 hours',
+        qualityProducts: 'Quality Products',
+        qualityProductsDesc: 'Quality guarantee in accordance with international standards',
+        competitivePrices: 'Competitive Prices',
+        competitivePricesDesc: 'We are at your service with the best price guarantee',
+        fastDelivery: 'Fast Delivery',
+        fastDeliveryDesc: 'On-time and safe delivery guarantee',
+      },
+      contactCta: {
+        title: 'Have Questions?',
+        text: 'If you prefer to contact us directly instead of filling out the quote form, click the button below.',
+        button: 'Go to Contact Page',
+      },
     },
   },
   ar: {
@@ -2039,6 +2113,21 @@ export const translations = {
         companyPlaceholder: 'اسم الشركة أو العمل',
         phonePlaceholder: '0 (5XX) XXX XX XX',
         emailPlaceholder: 'example@email.com',
+      },
+      menu: 'القائمة',
+      searchPlaceholder: 'المنتجات والخدمات والقطاعات...',
+      searchingFor: 'جارٍ البحث عن: "{query}"',
+      megaMenu: {
+        viewAllProducts: 'عرض جميع المنتجات',
+        viewAllServices: 'عرض جميع الخدمات',
+        viewAllSectors: 'عرض جميع القطاعات',
+        details: 'اعرف المزيد',
+        moreItems: '+{count} أخرى',
+      },
+      slider: {
+        previous: 'الشريحة السابقة',
+        next: 'الشريحة التالية',
+        goTo: 'الانتقال إلى الشريحة {number}',
       },
     },
     home: {
@@ -2589,6 +2678,10 @@ export const translations = {
         processabilityDesc: 'قدرة سهلة على القطع والثني والتشكيل. يوفر المرونة في إنتاج التصاميم المعقدة.',
         ctaTitle: 'اتصل بنا',
         ctaDescription: 'اتصل بنا لمعرفة المزيد حول حلول الصلب لدينا لقطاع السلع المعمرة أو للحصول على عرض أسعار.',
+        relatedProductsTitle: 'المنتجات ذات الصلة لقطاع السلع المعمرة',
+        boyaliSacDesc: 'صفائح مطلية ذات خصائص جمالية ووقائية تُستخدم في الأجهزة المنزلية والمنتجات الإلكترونية.',
+        galvanizliSacDesc: 'يوفر الصفيح المجلفن المقاوم للتآكل عمراً طويلاً للسلع المعمرة.',
+        sogukHaddelenmisSacDesc: 'للتطبيقات التي تتطلب إنتاجاً دقيقاً بتفاوتات محكمة وجودة سطح ممتازة.',
       },
       enerji: {
         title: 'قطاع الطاقة',
@@ -2734,6 +2827,7 @@ export const translations = {
           ],
           standard: 'الاستدامة',
         },
+        principlesTitle: 'المبادئ الأساسية',
       },
       kurumsalKimlik: {
         title: 'الهوية المؤسسية',
@@ -2829,6 +2923,23 @@ export const translations = {
       sending: 'جاري الإرسال...',
       success: 'تم إرسال طلب عرض السعر بنجاح!',
       error: 'حدث خطأ. يرجى المحاولة مرة أخرى.',
+      whyUs: {
+        title: 'لماذا تختار العمل معنا؟',
+        text: 'نحن في Metal X Endüstriyel San. ve Tic. LTD. ŞTİ.\u200E نقدم لعملائنا منتجات وخدمات بأعلى جودة، مستندين إلى سنوات من الخبرة في قطاع الصلب. ما عليك سوى ملء النموذج أعلاه لنُعدّ لك عرض سعر خاصاً.',
+        quickResponse: 'استجابة سريعة',
+        quickResponseDesc: 'نُعدّ لك عرض سعر خاصاً خلال 24 ساعة',
+        qualityProducts: 'منتجات عالية الجودة',
+        qualityProductsDesc: 'ضمان الجودة وفقاً للمعايير الدولية',
+        competitivePrices: 'أسعار تنافسية',
+        competitivePricesDesc: 'نحن في خدمتك مع ضمان أفضل سعر',
+        fastDelivery: 'تسليم سريع',
+        fastDeliveryDesc: 'ضمان التسليم الآمن وفي الموعد المحدد',
+      },
+      contactCta: {
+        title: 'هل لديك أسئلة؟',
+        text: 'إذا كنت تفضل التواصل معنا مباشرةً بدلاً من ملء نموذج عرض السعر، فانقر على الزر أدناه.',
+        button: 'الانتقال إلى صفحة الاتصال',
+      },
     },
     career: {
       insanKaynaklari: {
@@ -3020,6 +3131,21 @@ export const translations = {
         companyPlaceholder: 'Название компании или бизнеса',
         phonePlaceholder: '0 (5XX) XXX XX XX',
         emailPlaceholder: 'example@email.com',
+      },
+      menu: 'Меню',
+      searchPlaceholder: 'Продукция, услуги, секторы...',
+      searchingFor: 'Поиск: «{query}»',
+      megaMenu: {
+        viewAllProducts: 'Смотреть всю продукцию',
+        viewAllServices: 'Смотреть все услуги',
+        viewAllSectors: 'Смотреть все секторы',
+        details: 'Узнать больше',
+        moreItems: 'Ещё {count}',
+      },
+      slider: {
+        previous: 'Предыдущий слайд',
+        next: 'Следующий слайд',
+        goTo: 'Перейти к слайду {number}',
       },
     },
     home: {
@@ -3570,6 +3696,10 @@ export const translations = {
         processabilityDesc: 'Легкая способность к резке, гибке и формовке. Обеспечивает гибкость в производстве сложных конструкций.',
         ctaTitle: 'Свяжитесь с нами',
         ctaDescription: 'Свяжитесь с нами, чтобы узнать больше о наших стальных решениях для сектора товаров длительного пользования или получить предложение.',
+        relatedProductsTitle: 'Связанные продукты для сектора товаров длительного пользования',
+        boyaliSacDesc: 'Окрашенные листы с эстетическими и защитными свойствами для бытовой техники и электроники.',
+        galvanizliSacDesc: 'Коррозионностойкий оцинкованный лист обеспечивает долгий срок службы товаров длительного пользования.',
+        sogukHaddelenmisSacDesc: 'Для применений, требующих точного производства с жёсткими допусками и отличным качеством поверхности.',
       },
       enerji: {
         title: 'Энергетический сектор',
@@ -3715,6 +3845,7 @@ export const translations = {
           ],
           standard: 'Устойчивость',
         },
+        principlesTitle: 'Основные принципы',
       },
       kurumsalKimlik: {
         title: 'Корпоративная идентичность',
@@ -3810,6 +3941,23 @@ export const translations = {
       sending: 'Отправка...',
       success: 'Ваш запрос на предложение был успешно отправлен!',
       error: 'Произошла ошибка. Пожалуйста, попробуйте снова.',
+      whyUs: {
+        title: 'Почему стоит работать с нами?',
+        text: 'Компания Metal X Endüstriyel San. ve Tic. LTD. ŞTİ. предлагает клиентам продукцию и услуги высочайшего качества, опираясь на многолетний опыт в стальной отрасли. Чтобы мы подготовили для вас индивидуальное предложение, просто заполните форму выше.',
+        quickResponse: 'Быстрый ответ',
+        quickResponseDesc: 'Подготовим для вас индивидуальное предложение в течение 24 часов',
+        qualityProducts: 'Качественная продукция',
+        qualityProductsDesc: 'Гарантия качества в соответствии с международными стандартами',
+        competitivePrices: 'Конкурентные цены',
+        competitivePricesDesc: 'Мы к вашим услугам с гарантией лучшей цены',
+        fastDelivery: 'Быстрая доставка',
+        fastDeliveryDesc: 'Гарантия своевременной и безопасной доставки',
+      },
+      contactCta: {
+        title: 'Остались вопросы?',
+        text: 'Если вы предпочитаете связаться с нами напрямую, а не заполнять форму запроса, нажмите кнопку ниже.',
+        button: 'Перейти на страницу контактов',
+      },
     },
     career: {
       insanKaynaklari: {
@@ -4001,6 +4149,21 @@ export const translations = {
         companyPlaceholder: 'Nom de l\'entreprise ou de l\'entreprise',
         phonePlaceholder: '0 (5XX) XXX XX XX',
         emailPlaceholder: 'example@email.com',
+      },
+      menu: 'Menu',
+      searchPlaceholder: 'Produits, services, secteurs...',
+      searchingFor: 'Recherche\u00A0: «\u00A0{query}\u00A0»',
+      megaMenu: {
+        viewAllProducts: 'Voir tous les produits',
+        viewAllServices: 'Voir tous les services',
+        viewAllSectors: 'Voir tous les secteurs',
+        details: 'En savoir plus',
+        moreItems: '+{count} autres',
+      },
+      slider: {
+        previous: 'Diapositive précédente',
+        next: 'Diapositive suivante',
+        goTo: 'Aller à la diapositive {number}',
       },
     },
     home: {
@@ -4551,6 +4714,10 @@ export const translations = {
         processabilityDesc: 'Capacité facile de coupe, pliage et formage. Offre de la flexibilité dans la production de designs complexes.',
         ctaTitle: 'Contactez-nous',
         ctaDescription: 'Contactez-nous pour en savoir plus sur nos solutions en acier pour le secteur des biens durables ou pour obtenir un devis.',
+        relatedProductsTitle: 'Produits connexes pour le secteur des biens durables',
+        boyaliSacDesc: 'Tôles peintes aux propriétés esthétiques et protectrices, utilisées dans l\'électroménager et les produits électroniques.',
+        galvanizliSacDesc: 'La tôle galvanisée, résistante à la corrosion, assure une longue durée de vie aux biens de consommation durables.',
+        sogukHaddelenmisSacDesc: 'Pour les applications exigeant une production de précision, des tolérances serrées et une excellente qualité de surface.',
       },
       enerji: {
         title: 'Secteur de l\'énergie',
@@ -4696,6 +4863,7 @@ export const translations = {
           ],
           standard: 'Durabilité',
         },
+        principlesTitle: 'Principes fondamentaux',
       },
       kurumsalKimlik: {
         title: 'Identité corporative',
@@ -4791,6 +4959,23 @@ export const translations = {
       sending: 'Envoi...',
       success: 'Votre demande de devis a été envoyée avec succès!',
       error: 'Une erreur s\'est produite. Veuillez réessayer.',
+      whyUs: {
+        title: 'Pourquoi travailler avec nous\u00A0?',
+        text: 'Forts de nombreuses années d\'expérience dans le secteur de l\'acier, nous offrons à nos clients, chez Metal X Endüstriyel San. ve Tic. LTD. ŞTİ., des produits et services de la plus haute qualité. Il vous suffit de remplir le formulaire ci-dessus pour recevoir un devis personnalisé.',
+        quickResponse: 'Réponse rapide',
+        quickResponseDesc: 'Nous préparons votre devis personnalisé sous 24 heures',
+        qualityProducts: 'Produits de qualité',
+        qualityProductsDesc: 'Garantie de qualité conforme aux normes internationales',
+        competitivePrices: 'Prix compétitifs',
+        competitivePricesDesc: 'À votre service avec la garantie du meilleur prix',
+        fastDelivery: 'Livraison rapide',
+        fastDeliveryDesc: 'Garantie d\'une livraison sûre et dans les délais',
+      },
+      contactCta: {
+        title: 'Vous avez des questions\u00A0?',
+        text: 'Si vous préférez nous contacter directement plutôt que de remplir le formulaire de devis, cliquez sur le bouton ci-dessous.',
+        button: 'Aller à la page de contact',
+      },
     },
     career: {
       insanKaynaklari: {

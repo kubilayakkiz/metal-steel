@@ -213,7 +213,7 @@ export default function DayanikliTuketimPageRU() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-[#3d4f5f] mb-8 text-center">
-              Related Products for the Durable Consumer Goods Sector
+              {t.sectors.dayanikliTuketim.relatedProductsTitle}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
@@ -221,7 +221,7 @@ export default function DayanikliTuketimPageRU() {
                   {t.home.productsList.boyaliSac}
                 </h3>
                 <p className="text-gray-700 mb-4">
-                  Painted sheets with aesthetic and protective properties used in white goods and electronic products.
+                  {t.sectors.dayanikliTuketim.boyaliSacDesc}
                 </p>
                 <a href={getPathWithLocale('/urunler/boyali-sac', locale)} className="text-[#3d4f5f] font-semibold hover:underline">
                   {t.sectors.otomotiv.viewDetails}
@@ -233,7 +233,7 @@ export default function DayanikliTuketimPageRU() {
                   {t.home.productsList.galvanizliSac}
                 </h3>
                 <p className="text-gray-700 mb-4">
-                  Corrosion-resistant galvanized sheet provides long life in durable consumer products.
+                  {t.sectors.dayanikliTuketim.galvanizliSacDesc}
                 </p>
                 <a href={getPathWithLocale('/urunler/galvanizli-sac', locale)} className="text-[#3d4f5f] font-semibold hover:underline">
                   {t.sectors.otomotiv.viewDetails}
@@ -245,7 +245,7 @@ export default function DayanikliTuketimPageRU() {
                   {t.home.productsList.sogukHaddelenmisSac}
                 </h3>
                 <p className="text-gray-700 mb-4">
-                  Applications requiring precision production with precise tolerances and excellent surface quality.
+                  {t.sectors.dayanikliTuketim.sogukHaddelenmisSacDesc}
                 </p>
                 <a href={getPathWithLocale('/urunler/soguk-haddelenmis-sac', locale)} className="text-[#3d4f5f] font-semibold hover:underline">
                   {t.sectors.otomotiv.viewDetails}

@@ -218,7 +218,7 @@ export default function HomeEN() {
         <div className="absolute inset-0">
           <img 
             src="/hakkimizda.jpg" 
-            alt="About Us Background"
+            alt={t.home.about.title}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-[#3d4f5f]/50"></div>

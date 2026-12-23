@@ -33,7 +33,7 @@ export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouse
               href={getPathWithLocale('/urunler/yassi-celikler', locale)}
               className="text-sm font-semibold text-[#3d4f5f] hover:text-[#1a1a5e] transition-colors flex items-center gap-1"
             >
-              {locale === 'en' ? 'View all products' : 'Tüm ürünleri gör'}
+              {t.common.megaMenu.viewAllProducts}
               <svg className="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -87,7 +87,7 @@ export default function ProductsMegaMenu({ locale, isOpen, onMouseEnter, onMouse
                       href={getPathWithLocale(`/urunler/${category.slug}`, locale)}
                       className="inline-flex items-center gap-1 text-base font-medium text-[#3d4f5f] hover:text-[#1a1a5e] mt-2"
                     >
-                      +{category.products.length - 12} {locale === 'en' ? 'more' : 'daha'}
+                      {t.common.megaMenu.moreItems.replace('{count}', String(category.products.length - 12))}
                       <svg className="w-3.5 h-3.5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>

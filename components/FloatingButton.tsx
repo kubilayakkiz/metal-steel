@@ -128,7 +128,7 @@ export default function FloatingButton() {
           <div className="absolute inset-0">
             <img 
               src="/bizimleiletisimegecin.jpg" 
-              alt="Bizimle İletişime Geçin"
+              alt={t.common.contactUs}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-white/95"></div>

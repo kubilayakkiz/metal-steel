@@ -2,6 +2,7 @@
 
 import { useTranslations } from '@/lib/i18n/hooks';
 import { getPathWithLocale } from '@/lib/i18n/translations';
+import { getProductDisplayName, productCategories } from '@/lib/productCategories';
 import { COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL } from '@/lib/contact-departments';
 
 export default function Footer() {
@@ -128,21 +129,13 @@ export default function Footer() {
               <div>
                 <h4 className="font-semibold mb-2 text-white text-sm">{t.common.products || 'Ürünler'}</h4>
                 <ul className="space-y-2 text-sm text-gray-300 ps-2">
-                  <li>
-                    <a href={getPathWithLocale('/urunler/yassi-celikler', locale)} className="hover:text-white transition-colors font-medium">
-                      Yassı Çelikler
-                    </a>
-                  </li>
-                  <li>
-                    <a href={getPathWithLocale('/urunler/boru-ve-kutu-profiller', locale)} className="hover:text-white transition-colors font-medium">
-                      Boru ve Kutu Profiller
-                    </a>
-                  </li>
-                  <li>
-                    <a href={getPathWithLocale('/urunler/hadde-profil', locale)} className="hover:text-white transition-colors font-medium">
-                      Hadde Profil Grubu
-                    </a>
-                  </li>
+                  {productCategories.map((category) => (
+                    <li key={category.slug}>
+                      <a href={getPathWithLocale(`/urunler/${category.slug}`, locale)} className="hover:text-white transition-colors font-medium">
+                        {getProductDisplayName(category, locale)}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div>
